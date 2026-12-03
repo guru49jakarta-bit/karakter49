@@ -768,18 +768,18 @@ window.KARAKTER_UTAMA = [
   }
 ];
 
-// ==================== PENGAYAAN LANDASAN ILMIAH & 6 PERTANYAAN BRAINSTORMING (9 KARAKTER) ====================
+// ==================== PENGAYAAN PEMAKNAAN MENDALAM & KONTEKSTUAL REMAJA SMP (9 KARAKTER) ====================
 (function enrichKarakterScientificData() {
   if (!window.KARAKTER_UTAMA) return;
 
   const ENRICHMENT_MAP = {
     religius: {
       kerangkaIlmiah: {
-        teori: 'Teori 5 Dimensi Keberagamaan (Charles Glock & Rodney Stark) & Positive Youth Development (Peter Benson, Journal of Adolescent Research)',
-        ringkasanRiset: 'Penelitian psikologi perkembangan remaja membuktikan bahwa ketaatan spiritual yang disertai penghayatan nilai kasih sayang menurunkan tingkat kecemasan akademik, menekan perilaku agresif, dan memperkuat kontrol diri remaja di lingkungan sekolah.'
+        teori: 'Psikologi Perkembangan Remaja',
+        ringkasanRiset: 'Tahukah kamu? Penelitian psikologi remaja (seperti yang diteliti oleh ilmuwan Charles Glock dan Peter Benson) menemukan bahwa pelajar yang rutin beribadah dan memaknai nilai kasih sayang punya tingkat stres ujian lebih rendah, emosi lebih tenang saat menghadapi masalah, serta jauh lebih kuat menahan diri dari pergaulan yang merugikan.'
       },
       brainstorming: [
-        'Pernahkah kamu merasa jauh lebih tenang setelah berdoa sebelum mengerjakan soal ujian yang sulit?',
+        'Pernahkah kamu merasa hati jauh lebih tenang setelah berdoa sebelum mengerjakan soal ulangan yang sulit?',
         'Bagaimana perasaanmu ketika temanmu yang berbeda agama sedang beribadah dan kamu ikut menjaga ketenangan kelas?',
         'Apa bedanya beribadah karena takut ditegur guru piket dengan beribadah karena kesadaran diri sendiri?',
         'Menurutmu, mengapa menjaga ucapan di grup WhatsApp kelas juga termasuk bagian dari sikap religius?',
@@ -788,31 +788,31 @@ window.KARAKTER_UTAMA = [
       ],
       indikatorExtras: [
         {
-          elaborasiIlmiah: 'Berdasarkan dimensi ritualistik Glock & Stark, ketepatan waktu ibadah melatih disiplin kronobiologis dan kesadaran prioritas. Pelajar yang mampu menghentikan obrolan atau permainan saat waktu ibadah tiba memiliki tingkat regulasi emosi yang lebih stabil.',
-          contohSekolah: 'Langsung menuju musala atau ruang ibadah begitu bel istirahat kedua berbunyi tanpa perlu dioprak-oprak pengurus OSIS maupun guru piket.',
-          dampakIlmiah: 'Studi psikologi kesehatan menunjukkan rutinitas doa dan jeda spiritual menurunkan hormon stres (kortisol) dan memulihkan fokus belajar di jam pelajaran siang.'
+          elaborasiIlmiah: 'Menjalankan ibadah tepat waktu bukan sekadar menggugurkan kewajiban, melainkan latihan melatih "rem kendali" dalam dirimu. Ketika kamu sanggup menghentikan obrolan seru atau gim sejenak demi menunaikan ibadah, saat itulah kamu sedang melatih diri menjadi tuan atas waktumu sendiri, bukan dikendalikan oleh rasa malas.',
+          contohSekolah: 'Begitu bel istirahat kedua atau waktu ibadah berbunyi, kamu langsung bergegas menuju musala atau ruang ibadah dengan tenang tanpa perlu dioprak-oprak pengurus OSIS maupun guru piket.',
+          dampakIlmiah: 'Para ahli kesehatan jiwa menemukan bahwa jeda ibadah dan doa di tengah padatnya jam sekolah membantu menurunkan hormon stres (kortisol) sehingga pikiran kembali segar saat pelajaran siang.'
         },
         {
-          elaborasiIlmiah: 'Dalam konsep toleransi antarumat beragama (Allport, The Nature of Prejudice), kontak sosial yang dilandasi rasa hormat menghilangkan prasangka dan membangun iklim kelas yang inklusif bagi seluruh siswa.',
-          contohSekolah: 'Tidak membuat kegaduhan saat teman berbeda keyakinan berdoa sebelum belajar, serta mengucapkan selamat atau doa kebaikan dengan santun.',
-          dampakIlmiah: 'Lingkungan kelas yang toleran meningkatkan rasa aman psikologis (psychological safety) sehingga seluruh siswa berani berpartisipasi aktif.'
+          elaborasiIlmiah: 'Di SMPN 49 Jakarta, kita hidup berdampingan dengan teman-teman dari berbagai latar belakang keyakinan. Pelajar yang religius tidak pernah merasa paling benar dengan merendahkan orang lain; justru keyakinannya membuat ia menghormati hak teman lain untuk beribadah dengan tenang dan nyaman.',
+          contohSekolah: 'Menjaga ketenangan kelas saat doa sebelum belajar dimulai, tidak bercanda ketika teman berbeda agama berdoa, serta mengucapkan salam atau doa kebaikan dengan tulus dan santun.',
+          dampakIlmiah: 'Riset psikologi sosial membuktikan bahwa suasana kelas yang saling menghormati perbedaan membuat setiap siswa merasa aman, dihargai, dan lebih berani menyampaikan pendapat.'
         },
         {
-          elaborasiIlmiah: 'Dimensi konsekuensi sosial menegaskan bahwa spiritualitas sejati harus tampak dalam kelembutan perilaku (prosocial behavior) dan kepedulian terhadap sesama makhluk ciptaan Tuhan.',
-          contohSekolah: 'Menyapa guru, staf kebersihan, dan penjaga gerbang dengan senyum dan salam yang tulus setiap pagi.',
-          dampakIlmiah: 'Riset psikologi positif (Seligman) membuktikan praktik rasa syukur dan kebaikan harian meningkatkan kebahagiaan subjektif remaja secara signifikan.'
+          elaborasiIlmiah: 'Keyakinan kepada Tuhan harus terasa manfaatnya oleh orang-orang di sekitarmu. Kalau seseorang rajin beribadah tetapi ucapannya masih sering menyakiti perasaan teman atau meremehkan orang lain, berarti nilai religiusnya belum meresap sampai ke hati.',
+          contohSekolah: 'Membiasakan senyum, salam, dan sapa dengan tulus kepada Bapak/Ibu Guru, teman sekelas, petugas kebersihan, hingga penjaga gerbang sekolah setiap pagi.',
+          dampakIlmiah: 'Penelitian psikologi positif menunjukkan bahwa kebiasaan bersyukur dan berbuat baik setiap hari meningkatkan rasa bahagia dan kepercayaan diri remaja secara nyata.'
         },
         {
-          elaborasiIlmiah: 'Kesadaran transendental (Pargament, Psychology of Religion and Coping) berfungsi sebagai pengawas internal yang menjaga integritas moral remaja saat berada di luar pantauan orang dewasa.',
-          contohSekolah: 'Tetap menjaga tutur kata sopan dan menjauhi perundungan siber meskipun orang tua maupun guru tidak melihat layar ponselmu.',
-          dampakIlmiah: 'Remaja dengan kesadaran moral internal terbukti jauh lebih tahan terhadap tekanan negatif teman sebaya (peer pressure).'
+          elaborasiIlmiah: 'Ujian sejati dari karakter religius terjadi saat tidak ada guru maupun orang tua di dekatmu. Kesadaran bahwa Tuhan selalu melihat setiap tindakan membuatmu tetap menjaga kejujuran, kesopanan, dan harga diri meskipun sedang sendirian atau berselancar di dunia maya.',
+          contohSekolah: 'Tetap menjaga tutur kata sopan di kolom komentar media sosial dan menolak ikut-ikutan menyebarkan ejekan atau perundungan siber di grup chat.',
+          dampakIlmiah: 'Remaja yang memiliki kesadaran moral dari dalam hati terbukti jauh lebih tangguh menghadapi tekanan negatif teman sebaya.'
         }
       ]
     },
     jujur: {
       kerangkaIlmiah: {
-        teori: 'Teori Perkembangan Moral (Lawrence Kohlberg) & 4 Komponen Perilaku Moral (James Rest, Journal of Moral Education)',
-        ringkasanRiset: 'Riset psikologi moral menunjukkan bahwa kejujuran akademik di masa SMP membangun integritas identitas diri (moral identity) dan mencegah normalisasi perilaku curang di jenjang pendidikan tinggi maupun dunia kerja.'
+        teori: 'Psikologi Moral Remaja',
+        ringkasanRiset: 'Menurut penelitian pakar perkembangan moral Lawrence Kohlberg dan James Rest, kebiasaan jujur sejak bangku SMP membentuk jati diri yang berintegritas. Pelajar yang terbiasa jujur saat ujian dan pergaulan lebih dipercaya menjadi pemimpin dan punya rasa percaya diri yang asli, bukan hasil menipu diri sendiri.'
       },
       brainstorming: [
         'Pernahkah kamu tergoda melihat jawaban teman saat ulangan karena takut nilaimu lebih rendah darinya?',
@@ -824,31 +824,31 @@ window.KARAKTER_UTAMA = [
       ],
       indikatorExtras: [
         {
-          elaborasiIlmiah: 'Dalam kerangka integritas akademik (McCabe, Research in Higher Education), mengerjakan evaluasi secara mandiri melatih metakognisi—kemampuan menilai sejauh mana pemahaman diri yang sesungguhnya.',
-          contohSekolah: 'Menutup buku catatan saat ulangan harian maupun ASAS dan bangga mengumpulkan hasil pemikiran sendiri.',
-          dampakIlmiah: 'Siswa yang jujur saat ujian mengalami peningkatan daya ingat jangka panjang (testing effect) dibandingkan siswa yang menyontek.'
+          elaborasiIlmiah: 'Nilai ulangan sejatinya adalah cermin untuk mengetahui bagian materi mana yang sudah kamu pahami dan mana yang perlu dipelajari lagi. Saat kamu menyontek, kamu memang mendapat angka tinggi di kertas, tetapi otakmu kehilangan kesempatan berlatih dan kamu sedang membohongi kemampuanmu sendiri.',
+          contohSekolah: 'Menutup rapat buku catatan maupun catatan kecil di ponsel saat ulangan harian dan ASAS, serta bangga mengumpulkan jawaban hasil pemikiran sendiri.',
+          dampakIlmiah: 'Studi psikologi belajar membuktikan bahwa berusaha mengingat dan mengerjakan soal sendiri memperkuat daya ingat otak jangka panjang jauh lebih baik daripada menyalin jawaban.'
         },
         {
-          elaborasiIlmiah: 'Komponen Moral Character (James Rest) menekankan keberanian menanggung konsekuensi atas tindakan sendiri tanpa melemparkan kesalahan kepada pihak lain (blame shifting).',
-          contohSekolah: 'Segera melapor kepada guru piket atau wali kelas jika tidak sengaja menjatuhkan alat laboratorium IPA saat praktikum.',
-          dampakIlmiah: 'Mengakui kesalahan secara terbuka membangun kredibilitas sosial dan mengurangi kecemasan akibat menyembunyikan kebohongan.'
+          elaborasiIlmiah: 'Semua orang pasti pernah berbuat salah atau ceroboh. Bedanya, pelajar berkarakter jujur berani berkata "Iya, saya yang melakukannya" tanpa mencari kambing hitam atau menyalahkan teman lain demi menyelamatkan diri sendiri.',
+          contohSekolah: 'Segera melapor kepada guru piket atau wali kelas apabila tidak sengaja menjatuhkan atau merusak alat praktikum di laboratorium IPA.',
+          dampakIlmiah: 'Mengakui kesalahan secara terbuka justru membuat guru dan teman semakin respek kepadamu sekaligus melegakan beban pikiranmu.'
         },
         {
-          elaborasiIlmiah: 'Kejujuran dalam mengelola amanah berkaitan erat dengan konsep Social Trust (Putnam)—modal sosial utama yang menentukan apakah seseorang layak dipercaya menjadi pemimpin.',
-          contohSekolah: 'Mengembalikan kelebihan uang kembalian di kantin sekolah dan mencatat uang kas kelas secara transparan.',
-          dampakIlmiah: 'Studi perilaku menunjukkan kepekaan moral terhadap hak orang lain sejak remaja berkorelasi kuat dengan kepemimpinan etis saat dewasa.'
+          elaborasiIlmiah: 'Kepercayaan itu mahal harganya—sekali rusak karena ketidakjujuran, butuh waktu lama untuk memulihkannya. Menjaga amanah sekecil apa pun melatih dirimu menjadi pribadi yang layak dipercaya memegang tanggung jawab besar di masa depan.',
+          contohSekolah: 'Mengembalikan kelebihan uang kembalian saat berbelanja di kantin sekolah dan mencatat pemasukan serta pengeluaran uang kas kelas secara terbuka.',
+          dampakIlmiah: 'Para peneliti perilaku menemukan bahwa kepekaan menjaga hak orang lain sejak masa remaja merupakan ciri utama pemimpin yang bersih dan disegani.'
         },
         {
-          elaborasiIlmiah: 'Penalaran moral pasca-konvensional (Kohlberg) menuntut konsistensi antara ucapan dan kenyataan meskipun menghadapi tekanan kelompok sebaya.',
-          contohSekolah: 'Menyampaikan alasan keterlambatan atau ketidakhadiran secara apa adanya tanpa mengarang cerita palsu.',
-          dampakIlmiah: 'Konsistensi antara ucapan dan tindakan mencegah konflik batin (cognitive dissonance) dan memperkuat harga diri yang sehat.'
+          elaborasiIlmiah: 'Kejujuran berarti menyelaraskan antara apa yang terjadi sebenarnya dengan apa yang keluar dari mulutmu. Kamu tidak perlu mengarang alasan palsu hanya untuk menutupi keterlambatan atau tugas yang belum selesai.',
+          contohSekolah: 'Menyampaikan alasan keterlambatan masuk sekolah atau ketidakhadiran secara apa adanya kepada wali kelas tanpa rekayasa.',
+          dampakIlmiah: 'Hidup tanpa kebohongan membuat pikiran jauh lebih tenang karena kamu tidak perlu repot mengingat-ingat cerita palsu yang pernah dibuat.'
         }
       ]
     },
     disiplin: {
       kerangkaIlmiah: {
-        teori: 'Self-Regulated Learning (Barry Zimmerman) & Marshmallow Delayed Gratification Study (Walter Mischel, Journal of Personality and Social Psychology)',
-        ringkasanRiset: 'Studi longitudinal oleh Walter Mischel membuktikan bahwa kemampuan remaja mengendalikan impuls sesaat dan menaati jadwal terstruktur menjadi prediktor keberhasilan akademik yang lebih kuat daripada skor IQ semata.'
+        teori: 'Psikologi Pengendalian Diri & Kebiasaan Belajar',
+        ringkasanRiset: 'Dalam sebuah riset terkenal (Marshmallow Study oleh Walter Mischel dan riset belajar mandiri Barry Zimmerman), para ilmuwan menemukan fakta mengejutkan: kemampuan remaja mengatur waktu dan menahan godaan bermain demi menyelesaikan kewajiban ternyata jauh lebih menentukan kesuksesan masa depan dibandingkan nilai IQ semata!'
       },
       brainstorming: [
         'Jam berapa biasanya kamu mulai menyiapkan buku pelajaran dan seragam sekolah untuk keesokan harinya?',
@@ -860,31 +860,31 @@ window.KARAKTER_UTAMA = [
       ],
       indikatorExtras: [
         {
-          elaborasiIlmiah: 'Fase Forethought dalam teori Barry Zimmerman menekankan bahwa manajemen waktu preventif mencegah stres mendadak (cramming) dan meningkatkan kesiapan kognitif sebelum belajar.',
-          contohSekolah: 'Hadir di gerbang SMPN 49 Jakarta sebelum pukul 06.25 WIB dan sudah menyiapkan isi tas sejak malam hari.',
-          dampakIlmiah: 'Pelajar yang tiba lebih awal memiliki detak jantung lebih stabil dan konsentrasi lebih tinggi pada dua jam pelajaran pertama.'
+          elaborasiIlmiah: 'Disiplin waktu bukan berarti hidupmu kaku seperti robot, melainkan tanda bahwa kamu menghargai waktumu dan waktu orang lain. Pelajar yang menyiapkan perlengkapan sejak malam hari tidak akan panik terburu-buru di pagi hari sehingga otaknya lebih siap menerima pelajaran.',
+          contohSekolah: 'Tiba di gerbang SMPN 49 Jakarta sebelum pukul 06.25 WIB dengan tas dan buku pelajaran yang sudah tersusun rapi sejak malam sebelumnya.',
+          dampakIlmiah: 'Pelajar yang datang lebih awal memiliki detak jantung lebih tenang dan daya konsentrasi lebih tajam pada jam-jam pelajaran pertama.'
         },
         {
-          elaborasiIlmiah: 'Kepatuhan otonom terhadap tata tertib (Deci & Ryan, Self-Determination Theory) terjadi ketika aturan dipahami sebagai pelindung kenyamanan bersama, bukan sekadar paksaan luar.',
-          contohSekolah: 'Memakai atribut seragam lengkap sesuai hari dan menjaga kerapian meja tanpa menunggu teguran guru.',
-          dampakIlmiah: 'Internalisasi aturan mengurangi kelelahan mental akibat konflik dan menciptakan budaya kelas yang tertib serta kondusif.'
+          elaborasiIlmiah: 'Tata tertib sekolah dibuat bukan untuk mengekang siswa, melainkan untuk menjaga kenyamanan dan keamanan ratusan pelajar di sekolah. Pelajar disiplin menaati aturan karena sadar itu baik bagi dirinya, bukan karena takut dihukum guru.',
+          contohSekolah: 'Memakai atribut seragam lengkap sesuai ketentuan hari dan menjaga kerapian meja belajar tanpa perlu ditegur berulang kali.',
+          dampakIlmiah: 'Membiasakan diri tertib sejak remaja melatih mental profesional yang sangat dihargai saat kamu melanjutkan ke SMA favorit maupun dunia kerja.'
         },
         {
-          elaborasiIlmiah: 'Fase Performance Control melatih otak memblokir distraksi digital (attention residue) sehingga informasi pelajaran tersimpan utuh di memori kerja.',
-          contohSekolah: 'Menyimpan ponsel di tas saat pelajaran berlangsung dan menyelesaikan tugas tepat sebelum tenggat pengumpulan.',
-          dampakIlmiah: 'Riset neurosains kognitif menunjukkan bebas dari notifikasi HP saat belajar meningkatkan kecepatan pemahaman hingga 40%.'
+          elaborasiIlmiah: 'Di era smartphone, tantangan terbesar pelajar adalah menunda-nunda tugas gara-gara keasyikan membuka notifikasi atau video pendek. Disiplin diri berarti berani menaruh ponsel sejenak sampai tugas sekolahmu benar-benar tuntas.',
+          contohSekolah: 'Menyimpan ponsel di dalam tas saat jam pelajaran berlangsung dan mengumpulkan tugas tepat waktu sebelum tenggat berakhir.',
+          dampakIlmiah: 'Riset otak membuktikan bahwa belajar tanpa gangguan notifikasi HP membuatmu memahami pelajaran 40% lebih cepat dan tidak mudah lelah.'
         },
         {
-          elaborasiIlmiah: 'Tanggung jawab kolektif dalam pembagian peran (Bandura, Collective Efficacy) menumbuhkan kesadaran bahwa kelalaian satu anggota akan membebani rekan lainnya.',
-          contohSekolah: 'Melaksanakan jadwal piket kebersihan kelas hingga tuntas sebelum pulang sekolah tanpa meninggalkan sampah di laci.',
-          dampakIlmiah: 'Keterlibatan aktif merawat ruang belajar meningkatkan rasa memiliki (school connectedness) terhadap sekolah.'
+          elaborasiIlmiah: 'Ketika kamu mendapat giliran piket atau tugas kelompok, teman-temanmu bergantung pada tanggung jawabmu. Menjalankan peran sesuai jadwal menunjukkan bahwa kamu adalah anggota tim yang bisa diandalkan.',
+          contohSekolah: 'Melaksanakan jadwal piket kebersihan kelas hingga tuntas sebelum pulang sekolah dan memastikan tidak ada sampah tertinggal di laci.',
+          dampakIlmiah: 'Merawat ruang kelas bersama-sama menumbuhkan rasa nyaman dan kebanggaan terhadap sekolah sendiri.'
         }
       ]
     },
     tangguh: {
       kerangkaIlmiah: {
-        teori: 'Teori Grit: Passion and Perseverance (Angela Duckworth, Journal of Personality and Social Psychology) & Growth Mindset (Carol Dweck)',
-        ringkasanRiset: 'Penelitian Carol Dweck dan Angela Duckworth membuktikan bahwa siswa yang memandang kesulitan sebagai latihan memperkuat koneksi saraf otak (neuroplastisitas) jauh lebih gigih bangkit dari kegagalan dibanding siswa yang merasa bakatnya sudah tetap.'
+        teori: 'Ilmu Perkembangan Otak (Growth Mindset) & Daya Juang',
+        ringkasanRiset: 'Penelitian pakar otak dan motivasi Carol Dweck serta Angela Duckworth membuktikan bahwa kecerdasan bukan bawaan lahir yang kaku. Setiap kali kamu berjuang memecahkan soal sulit dan tidak menyerah, sel-sel saraf di otakmu membentuk sambungan baru yang membuat otakmu benar-benar bertumbuh lebih pintar!'
       },
       brainstorming: [
         'Pelajaran atau materi apa yang paling sering membuatmu ingin menyerah saat pertama kali melihat soalnya?',
@@ -896,31 +896,31 @@ window.KARAKTER_UTAMA = [
       ],
       indikatorExtras: [
         {
-          elaborasiIlmiah: 'Konsep Growth Mindset (Carol Dweck) menjelaskan bahwa setiap kali remaja berjuang memecahkan soal sulit, sel-sel neuron di otak membentuk sambungan mielin baru yang membuat otak semakin cerdas.',
-          contohSekolah: 'Mencoba mengerjakan soal HOTS IPA atau Matematika minimal dua kali dengan cara berbeda sebelum meminta petunjuk guru.',
-          dampakIlmiah: 'Studi pencitraan otak (EEG) membuktikan pemilik growth mindset menunjukkan aktivitas perbaikan kesalahan otak jauh lebih aktif saat menemui soal sulit.'
+          elaborasiIlmiah: 'Saat bertemu soal yang rumit, orang yang mudah menyerah langsung berkata "Aku memang bodoh di pelajaran ini." Sebaliknya, pelajar tangguh berkata "Aku memang belum paham sekarang, tapi kalau aku coba pelajari langkahnya pelan-pelan, pasti lama-lama bisa!"',
+          contohSekolah: 'Mencoba mengerjakan soal tantangan (HOTS) IPA atau Matematika minimal dua kali dengan cara berbeda sebelum meminta bantuan guru.',
+          dampakIlmiah: 'Pemindaian aktivitas otak membuktikan bahwa otak siswa yang pantang menyerah bekerja jauh lebih aktif memperbaiki kesalahan dibanding otak siswa yang langsung pasrah.'
         },
         {
-          elaborasiIlmiah: 'Regulasi stres akademik (Lazarus & Folkman, Coping Theory) melatih pelajar mengubah reaksi panik menjadi strategi pemecahan masalah yang terukur.',
-          contohSekolah: 'Mengatur napas tenang saat menghadapi ujian praktik atau presentasi dan fokus mengerjakan bagian yang paling dikuasai terlebih dahulu.',
-          dampakIlmiah: 'Strategi problem-focused coping terbukti menurunkan kecemasan ujian dan mencegah gejala psikosomatis pada remaja.'
+          elaborasiIlmiah: 'Rasa gugup atau deg-degan menjelang ujian praktik atau presentasi adalah hal yang wajar dialami siapa saja. Pelajar tangguh tidak membiarkan rasa panik menguasai pikirannya, melainkan mengubah ketegangan itu menjadi fokus.',
+          contohSekolah: 'Menarik napas dalam-dalam saat menghadapi ujian atau tampil di depan kelas, lalu fokus mengerjakan bagian yang paling dikuasai terlebih dahulu.',
+          dampakIlmiah: 'Kemampuan menenangkan diri di bawah tekanan terbukti menjaga daya ingat tetap jernih saat ujian berlangsung.'
         },
         {
-          elaborasiIlmiah: 'Dalam teori Grit (Angela Duckworth), ketekunan jangka panjang (perseverance of effort) merupakan kunci utama menuntaskan proyek besar meskipun antusiasme awal mulai menurun.',
-          contohSekolah: 'Menyelesaikan proyek penelitian, laporan observasi, atau karya seni hingga tahap akhir tanpa berhenti di tengah jalan.',
-          dampakIlmiah: 'Skor Grit yang tinggi berkorelasi kuat dengan tingkat kelulusan dan pencapaian prestasi non-akademik siswa SMP.'
+          elaborasiIlmiah: 'Banyak proyek sekolah terasa seru di hari pertama, lalu terasa berat di pertengahan jalan. Karakter tangguh melatihmu untuk tetap bertahan menuntaskan apa yang sudah kamu mulai hingga garis finis.',
+          contohSekolah: 'Menyelesaikan laporan praktikum, proyek kelompok, atau karya seni hingga tuntas dan rapi tanpa berhenti di tengah jalan.',
+          dampakIlmiah: 'Daya juang (grit) yang terlatih sejak SMP menjadi kunci keberhasilan siswa meraih prestasi baik di bidang akademik maupun ekstrakurikuler.'
         },
         {
-          elaborasiIlmiah: 'Resiliensi pasca-kegagalan (Masten, Ordinary Magic) adalah kemampuan mengevaluasi kekeliruan secara objektif dan bangkit dengan strategi baru.',
-          contohSekolah: 'Mencatat nomor soal yang salah pada kertas ulangan dan mengikuti program remedial dengan antusias untuk memperbaiki pemahaman.',
-          dampakIlmiah: 'Kebiasaan merefleksikan kesalahan mempercepat kurva belajar dan membangun kepercayaan diri yang tangguh.'
+          elaborasiIlmiah: 'Nilai jelek atau teguran guru bukanlah akhir dari segalanya, melainkan petunjuk bagian mana yang perlu kamu perbaiki. Pelajar tangguh menjadikan kegagalan sebagai batu loncatan untuk tampil lebih baik di kesempatan berikutnya.',
+          contohSekolah: 'Mencatat nomor soal yang salah saat ulangan dibagikan dan mengikuti remedial dengan sungguh-sungguh untuk memperbaiki pemahaman.',
+          dampakIlmiah: 'Kebiasaan mengevaluasi kesalahan diri mempercepat penguasaan materi dan membangun mental pemenang.'
         }
       ]
     },
     kritis: {
       kerangkaIlmiah: {
-        teori: 'Taksonomi Berpikir Kritis (Peter Facione, APA Delphi Report) & Inoculation Theory Literasi Digital (Sander van der Linden, Journal of Communication)',
-        ringkasanRiset: 'Riset literasi digital menunjukkan bahwa pelajar yang terbiasa melakukan verifikasi sumber (lateral reading) sebelum mempercayai informasi viral mampu menangkal manipulasi hoaks dan mengambil keputusan berbasis bukti.'
+        teori: 'Psikologi Penalaran & Literasi Digital Remaja',
+        ringkasanRiset: 'Riset literasi digital (termasuk studi dari Universitas Stanford) menunjukkan bahwa remaja yang terbiasa mengecek kebenaran sumber informasi sebelum mempercayainya jauh lebih kebal terhadap tipuan hoaks, penipuan online, maupun provokasi di media sosial.'
       },
       brainstorming: [
         'Pernahkah kamu melihat video viral di TikTok atau Reels yang ternyata setelah dicek beritanya hoaks atau dipotong?',
@@ -932,31 +932,31 @@ window.KARAKTER_UTAMA = [
       ],
       indikatorExtras: [
         {
-          elaborasiIlmiah: 'Keterampilan Lateral Reading (Wineburg & McGrew, Stanford History Education Group) mengajarkan pembaca untuk mengecek kredibilitas penulis dan membandingkan sumber lain sebelum memercayai sebuah informasi.',
-          contohSekolah: 'Memeriksa kebenaran kabar pengumuman sekolah atau berita viral melalui sumber resmi sebelum meneruskannya ke grup kelas.',
-          dampakIlmiah: 'Latihan verifikasi sumber meningkatkan akurasi deteksi misinformasi pada pelajar SMP hingga lebih dari 65%.'
+          elaborasiIlmiah: 'Setiap hari layar ponsel kita dibanjiri ribuan potongan video dan pesan berantai. Pelajar yang kritis tidak pernah langsung menekan tombol "teruskan/share" hanya karena judulnya heboh; ia selalu berhenti sejenak untuk memeriksa siapa pembuat beritanya dan apakah sumbernya terpercaya.',
+          contohSekolah: 'Mengecek kebenaran informasi jadwal sekolah atau berita viral melalui pengumuman resmi sebelum menyebarkannya ke grup WhatsApp kelas.',
+          dampakIlmiah: 'Kebiasaan memeriksa sumber informasi meningkatkan ketepatan pelajar SMP dalam mengenali berita palsu hingga lebih dari 65%.'
         },
         {
-          elaborasiIlmiah: 'Dimensi Analysis & Evaluation (Peter Facione) membedakan secara tegas antara data empiris yang dapat diukur dengan opini subjektif atau asumsi yang belum teruji.',
-          contohSekolah: 'Menyertakan data pengamatan atau kutipan buku referensi saat menyusun argumen debat maupun laporan hasil observasi.',
-          dampakIlmiah: 'Kemampuan memisahkan fakta dan opini melindungi remaja dari bias konfirmasi (confirmation bias).'
+          elaborasiIlmiah: 'Dalam berdiskusi, kita harus jeli membedakan mana yang merupakan "fakta" (kejadian nyata yang ada buktinya) dan mana yang baru sekadar "opini" (pendapat atau perasaan pribadi seseorang). Dengan begitu, kamu tidak mudah terpengaruh gosip.',
+          contohSekolah: 'Menyertakan data hasil pengamatan atau rujukan buku pelajaran saat menyusun argumen debat maupun laporan observasi.',
+          dampakIlmiah: 'Kemampuan memisahkan fakta dan opini melatih otak berpikir jernih dan objektif dalam menilai setiap persoalan.'
         },
         {
-          elaborasiIlmiah: 'Penalaran deduktif dan induktif yang sehat (Paul & Elder, Critical Thinking Framework) mencegah kesalahan logika (logical fallacy) seperti ikut-ikutan mayoritas tanpa dasar.',
-          contohSekolah: 'Menimbang baik-buruk suatu ajakan teman dengan nalar jernih sebelum ikut bergabung.',
-          dampakIlmiah: 'Pelajar dengan penalaran logis terlatih memiliki kemampuan pengambilan keputusan mandiri yang lebih akurat.'
+          elaborasiIlmiah: 'Berpikir kritis melatihmu untuk tidak asal ikut-ikutan arus teman (FOMO) tanpa memikirkan akibatnya. Sebelum mengambil keputusan, kamu menimbang dengan akal sehat apakah tindakan itu masuk akal, aman, dan bermanfaat.',
+          contohSekolah: 'Menimbang baik-buruk suatu ajakan teman dengan nalar jernih sebelum memutuskan untuk ikut bergabung.',
+          dampakIlmiah: 'Pelajar dengan penalaran logis yang terlatih memiliki kemampuan mengambil keputusan mandiri yang jauh lebih tepat.'
         },
         {
-          elaborasiIlmiah: 'Rasa ingin tahu epistemik (Litman, Personality and Individual Differences) mendorong siswa menggali akar penyebab suatu fenomena secara mendalam daripada sekadar menghafal definisi.',
-          contohSekolah: 'Aktif mengajukan pertanyaan terbuka ("Mengapa hal ini terjadi?" atau "Apa dampaknya jika...?") saat diskusi kelas berlangsung.',
-          dampakIlmiah: 'Bertanya aktif merangsang pemrosesan informasi tingkat tinggi (deep processing) yang memperkuat pemahaman konseptual.'
+          elaborasiIlmiah: 'Rasa ingin tahu yang sehat membuat belajarmu terasa hidup. Kamu tidak puas hanya menghafal rumus atau definisi, tetapi terdorong mencari tahu alasan di balik suatu peristiwa dengan bertanya "Mengapa bisa begitu?" dan "Bagaimana prosesnya?"',
+          contohSekolah: 'Aktif mengajukan pertanyaan bermutu ("Mengapa hal ini terjadi?" atau "Apa dampaknya jika...?") saat diskusi kelas berlangsung.',
+          dampakIlmiah: 'Bertanya aktif merangsang otak memproses pelajaran secara mendalam sehingga ilmu lebih melekat kuat.'
         }
       ]
     },
     kreatif: {
       kerangkaIlmiah: {
-        teori: 'Teori Berpikir Divergen (J.P. Guilford & E. Paul Torrance, Creativity Research Journal) & Design Thinking in Education (Tim Brown)',
-        ringkasanRiset: 'Penelitian E. Paul Torrance membuktikan bahwa kreativitas bukanlah bakat bawaan segelintir seniman, melainkan keterampilan berpikir divergen—menghasilkan beragam alternatif solusi baru yang bermanfaat—yang dapat dilatih setiap hari.'
+        teori: 'Psikologi Kreativitas & Pemecahan Masalah',
+        ringkasanRiset: 'Penelitian pakar kreativitas E. Paul Torrance membuktikan bahwa kreatif bukan berarti harus jago melukis atau bermain musik saja. Kreativitas adalah kemampuan menghasilkan berbagai ide baru untuk memecahkan masalah sehari-hari—dan keterampilan ini bisa dilatih oleh setiap pelajar!'
       },
       brainstorming: [
         'Pernahkah kamu menemukan cara belajar atau menghafal rumus yang unik dan lebih gampang dipahami versi dirimu sendiri?',
@@ -968,31 +968,31 @@ window.KARAKTER_UTAMA = [
       ],
       indikatorExtras: [
         {
-          elaborasiIlmiah: 'Indikator Fluency & Flexibility (Torrance Tests of Creative Thinking) mengukur kelancaran menghasilkan banyak gagasan dari berbagai sudut pandang yang tidak terpaku pada satu cara lama.',
-          contohSekolah: 'Mengusulkan minimal dua alternatif konsep berbeda saat merancang proyek kelompok atau mading kelas.',
-          dampakIlmiah: 'Latihan berpikir divergen meningkatkan fleksibilitas kognitif otak dalam beradaptasi menghadapi persoalan baru.'
+          elaborasiIlmiah: 'Saat menghadapi satu masalah, orang biasa hanya melihat satu jalan buntu. Pelajar kreatif melatih pikirannya untuk mencari dua, tiga, bahkan empat alternatif jalan keluar yang segar dan berbeda dari kebiasaan lama.',
+          contohSekolah: 'Mengusulkan minimal dua pilihan konsep berbeda yang menarik saat merancang proyek kelompok atau mading kelas.',
+          dampakIlmiah: 'Melatih otak menghasilkan banyak gagasan membuat pikiranmu lebih luwes dan tidak mudah panik saat menghadapi tantangan baru.'
         },
         {
-          elaborasiIlmiah: 'Tahap Ideate & Prototype dalam kerangka Design Thinking melatih siswa mengubah gagasan abstrak menjadi produk nyata yang bisa diuji dan disempurnakan.',
-          contohSekolah: 'Membuat infografis, komik edukasi, video kampanye, atau alat peraga sederhana dari bahan daur ulang.',
-          dampakIlmiah: 'Pembelajaran berbasis penciptaan karya (constructionism, Papert) meningkatkan retensi pemahaman materi hingga 80%.'
+          elaborasiIlmiah: 'Ide hebat di kepala tidak akan berdampak kalau hanya disimpan dalam khayalan. Pelajar kreatif berani mewujudkan gagasan menjadi karya nyata yang bisa dilihat, dipakai, atau dinikmati teman-teman di sekolah.',
+          contohSekolah: 'Membuat infografis menarik, komik edukasi, video kampanye positif, atau alat peraga sederhana dari barang daur ulang.',
+          dampakIlmiah: 'Riset pendidikan menunjukkan bahwa belajar sambil menciptakan karya nyata membuat pemahaman materi bertahan hingga 80% lebih lama.'
         },
         {
-          elaborasiIlmiah: 'Orisinalitas etis (Sternberg, Investment Theory of Creativity) menekankan keberanian menghadirkan ciri khas karya sendiri sambil tetap menghormati hak cipta orang lain.',
-          contohSekolah: 'Merancang desain poster Canva dengan tata letak dan kalimat ajakan buatan sendiri tanpa menjiplak utuh karya orang lain.',
-          dampakIlmiah: 'Menciptakan karya orisinal menumbuhkan rasa bangga diri (self-efficacy) dan identitas kreatif siswa.'
+          elaborasiIlmiah: 'Kreativitas sejati menghargai karya asli buatan sendiri. Kamu boleh mencari inspirasi dari internet, tetapi kamu mengolahnya kembali dengan gaya, kalimat, dan sentuhan khasmu sendiri tanpa menyalin mentah-mentah karya orang lain.',
+          contohSekolah: 'Merancang desain poster atau slide presentasi dengan tata letak dan kalimat ajakan buatan sendiri tanpa menjiplak utuh karya orang lain.',
+          dampakIlmiah: 'Menghasilkan karya orisinal menumbuhkan rasa bangga yang tulus terhadap kemampuan dirimu sendiri.'
         },
         {
-          elaborasiIlmiah: 'Elaboration & Evaluative Thinking memungkinkan siswa memperbaiki kekurangan desain awal berdasarkan umpan balik teman dan guru.',
-          contohSekolah: 'Mencoba ulang rancangan percobaan atau tampilan presentasi setelah melihat bagian yang masih kurang jelas dibaca teman.',
-          dampakIlmiah: 'Siklus perbaikan berkelanjutan melatih ketelitian estetika sekaligus ketajaman pemecahan masalah.'
+          elaborasiIlmiah: 'Karya kreatif jarang langsung sempurna pada percobaan pertama. Pelajar kreatif terbuka menerima masukan teman maupun guru, lalu menyempurnakan karyanya agar semakin jelas, rapi, dan bermanfaat.',
+          contohSekolah: 'Memperbaiki tampilan presentasi atau rancangan percobaan setelah melihat bagian yang masih kurang jelas dibaca teman.',
+          dampakIlmiah: 'Kebiasaan menyempurnakan karya melatih ketelitian sekaligus ketajaman dalam memecahkan masalah.'
         }
       ]
     },
     kolaboratif: {
       kerangkaIlmiah: {
-        teori: 'Teori Interdependensi Sosial & Cooperative Learning (David & Roger Johnson, Educational Researcher)',
-        ringkasanRiset: 'Meta-analisis ratusan studi oleh David dan Roger Johnson membuktikan bahwa kerja sama kooperatif (saling ketergantungan positif dan akuntabilitas individu) menghasilkan capaian belajar lebih tinggi dan hubungan pertemanan lebih sehat dibanding persaingan individual.'
+        teori: 'Psikologi Kerja Sama Tim & Sosial',
+        ringkasanRiset: 'Ratusan penelitian pendidikan (seperti yang dilakukan David & Roger Johnson) membuktikan bahwa pelajar yang terbiasa bekerja sama secara kompak—saling mendukung dan bertanggung jawab atas tugas masing-masing—meraih hasil belajar lebih tinggi dan punya pertemanan lebih sehat dibanding yang bekerja sendirian.'
       },
       brainstorming: [
         'Apa hal yang paling sering bikin kerja kelompok di kelas jadi macet atau cuma dikerjakan oleh satu-dua orang saja?',
@@ -1004,31 +1004,31 @@ window.KARAKTER_UTAMA = [
       ],
       indikatorExtras: [
         {
-          elaborasiIlmiah: 'Prinsip Positive Interdependence (Johnson & Johnson) menanamkan kesadaran bahwa keberhasilan kelompok hanya tercapai apabila setiap anggota berhasil menjalankan perannya masing-masing.',
-          contohSekolah: 'Membagi tugas kelompok secara adil sejak awal pertemuan dan menyepakati jadwal penyelesaian tiap bagian.',
-          dampakIlmiah: 'Saling ketergantungan positif meningkatkan motivasi intrinsik dan mengurangi kecenderungan menumpang kerja orang lain (social loafing).'
+          elaborasiIlmiah: 'Kerja kelompok yang baik bukan berarti satu orang kerja keras sementara yang lain menonton. Pelajar kolaboratif menyadari bahwa keberhasilan tim hanya tercapai jika setiap anggota mendapat peran yang adil dan saling melengkapi kekuatan masing-masing.',
+          contohSekolah: 'Membagi tugas kelompok secara jelas sejak menit pertama diskusi dan menyepakati jadwal penyelesaian setiap bagian.',
+          dampakIlmiah: 'Pembagian peran yang adil mencegah adanya anggota yang menumpang nama (free rider) dan membuat pekerjaan terasa jauh lebih ringan.'
         },
         {
-          elaborasiIlmiah: 'Akuntabilitas Individu (Individual Accountability) memastikan setiap siswa bertanggung jawab penuh atas kualitas bagian tugas yang dipercayakan kepadanya.',
-          contohSekolah: 'Menuntaskan bagian riset atau desain presentasi sesuai kesepakatan tim sebelum waktu pengumpulan tiba.',
-          dampakIlmiah: 'Riset cooperative learning menunjukkan akuntabilitas individu mencegah ketimpangan beban kerja dalam tim.'
+          elaborasiIlmiah: 'Setelah tugas dibagi, kunci kekompakan tim adalah tanggung jawab pribadi. Kamu menuntaskan bagianmu sebaik mungkin agar tidak menghambat pekerjaan teman satu kelompokmu yang lain.',
+          contohSekolah: 'Menyelesaikan bagian pencarian materi atau pembuatan slide sesuai kesepakatan tim sebelum waktu pengumpulan tiba.',
+          dampakIlmiah: 'Menepati janji dalam kerja tim membuatmu dikenal teman sebagai rekan satu kelompok yang dapat diandalkan.'
         },
         {
-          elaborasiIlmiah: 'Promotive Interaction (interaksi saling mendukung) mendorong anggota tim saling menjelaskan konsep, berbagi sumber, dan menyemangati rekan yang kesulitan.',
-          contohSekolah: 'Membantu teman sekelompok yang belum paham cara mengedit slide atau menyusun kalimat kesimpulan.',
-          dampakIlmiah: 'Menjelaskan materi kepada teman sebaya (peer tutoring) memperkuat penguasaan konsep kedua belah pihak.'
+          elaborasiIlmiah: 'Dalam satu kelompok, kemampuan tiap siswa berbeda-beda. Pelajar kolaboratif tidak pelit ilmu—ia ringan tangan membantu teman sekelompok yang kesulitan dan menyemangati rekan yang pemalu.',
+          contohSekolah: 'Membantu teman satu kelompok yang belum paham cara menyusun kesimpulan atau mengedit tampilan presentasi.',
+          dampakIlmiah: 'Menjelaskan materi kepada teman justru membuat pemahaman otakmu sendiri semakin tajam.'
         },
         {
-          elaborasiIlmiah: 'Resolusi konflik konstruktif (Deutsch, Theory of Cooperation and Competition) melatih remaja mengelola perbedaan pendapat tanpa permusuhan pribadi.',
-          contohSekolah: 'Melakukan voting terbuka atau musyawarah mencari jalan tengah ketika terjadi perbedaan pilihan tema proyek.',
-          dampakIlmiah: 'Keterampilan negosiasi sejak SMP membangun kecerdasan sosial yang sangat dibutuhkan di dunia organisasi dan kerja.'
+          elaborasiIlmiah: 'Perbedaan pendapat dalam kerja kelompok itu sangat wajar. Pelajar kolaboratif tidak ngotot memaksakan kehendak sendiri atau marah saat idenya tidak dipakai, melainkan mengajak musyawarah mencari jalan tengah terbaik.',
+          contohSekolah: 'Melakukan musyawarah atau voting terbuka dengan kepala dingin ketika terjadi perbedaan pilihan tema proyek.',
+          dampakIlmiah: 'Keterampilan mengelola perbedaan pendapat sejak SMP menjadi bekal berharga untuk berorganisasi dan bermasyarakat.'
         }
       ]
     },
     komunikatif: {
       kerangkaIlmiah: {
-        teori: 'Kompetensi Komunikatif (Dell Hymes), Active Listening (Carl Rogers) & Nonviolent Communication (Marshall Rosenberg)',
-        ringkasanRiset: 'Riset psikologi komunikasi menunjukkan bahwa kemampuan menyimak secara aktif (active listening) dan menyampaikan pesan secara asertif namun santun menurunkan kesalahpahaman remaja dan memperkuat empati antar-teman.'
+        teori: 'Psikologi Komunikasi Empatik & Etika Digital',
+        ringkasanRiset: 'Para ahli psikologi komunikasi (seperti Carl Rogers dan Marshall Rosenberg) menemukan bahwa kunci hubungan pertemanan yang rukun bukan sekadar pandai bicara, melainkan kemampuan mendengarkan dengan penuh perhatian dan menyampaikan pendapat secara jujur tanpa menyakiti perasaan orang lain.'
       },
       brainstorming: [
         'Pernahkah terjadi salah paham di grup chat kelas hanya karena pemilihan kata atau tanda baca yang kurang tepat?',
@@ -1040,31 +1040,31 @@ window.KARAKTER_UTAMA = [
       ],
       indikatorExtras: [
         {
-          elaborasiIlmiah: 'Active Empathic Listening (Carl Rogers) menuntut perhatian penuh baik secara verbal maupun bahasa tubuh (kontak mata, anggukan) tanpa terburu-buru menghakimi pembicara.',
-          contohSekolah: 'Menatap pembicara, meletakkan pulpen/ponsel sejenak, dan mendengarkan penjelasan guru maupun teman hingga selesai.',
-          dampakIlmiah: 'Pendengar aktif meningkatkan pemahaman pesan hingga 50% lebih akurat dan membuat lawan bicara merasa dihargai.'
+          elaborasiIlmiah: 'Banyak orang mendengarkan hanya untuk cepat-cepat membalas, bukan untuk memahami. Pelajar komunikatif memberikan perhatian penuh saat guru atau teman berbicara—menatap lawan bicara, tidak memotong kalimat, dan menghargai perasaan mereka.',
+          contohSekolah: 'Meletakkan ponsel atau pulpen sejenak dan menyimak penjelasan guru maupun pendapat teman hingga selesai sebelum berbicara.',
+          dampakIlmiah: 'Mendengarkan dengan sungguh-sungguh mengurangi kesalahpahaman hingga 50% dan membuat orang lain merasa sangat dihargai.'
         },
         {
-          elaborasiIlmiah: 'Prinsip Nonviolent Communication (Marshall Rosenberg) mengajarkan penyampaian perasaan dan kebutuhan menggunakan kalimat "Saya" (I-statement) tanpa menyalahkan atau merendahkan.',
-          contohSekolah: 'Menggunakan kata tolong, maaf, dan terima kasih, serta menyapa guru lewat pesan chat dengan salam dan identitas kelas yang jelas.',
-          dampakIlmiah: 'Komunikasi santun dan asertif mencegah eskalasi konflik verbal maupun perundungan di lingkungan sekolah.'
+          elaborasiIlmiah: 'Kata-kata bisa menjadi penyemangat, tetapi juga bisa melukai hati lebih dalam daripada cubitan. Pelajar komunikatif membiasakan bahasa yang santun, hangat, dan menghormati siapa pun lawan bicaranya.',
+          contohSekolah: 'Membiasakan kata tolong, maaf, dan terima kasih, serta mengirim pesan WhatsApp ke guru dengan salam pembuka dan menyebutkan nama serta kelas.',
+          dampakIlmiah: 'Komunikasi yang santun mencairkan suasana tegang dan mencegah pertengkaran maupun perundungan di sekolah.'
         },
         {
-          elaborasiIlmiah: 'Kejelasan struktur pesan (Berlo, SMCR Model of Communication) membantu pembicara menyusun ide secara runtut dari pembuka, inti argumen, hingga kesimpulan.',
-          contohSekolah: 'Menyampaikan hasil diskusi kelompok di depan kelas dengan suara jelas, tempo teratur, dan bahasa Indonesia yang baik.',
-          dampakIlmiah: 'Latihan berbicara terstruktur di depan kelas mengurangi kecemasan berbicara di depan umum (public speaking anxiety).'
+          elaborasiIlmiah: 'Gagasan sehebat apa pun akan sulit dipahami kalau disampaikan dengan berbelit-belit atau suara terlalu pelan. Melatih diri berbicara runtut dan jelas membuat orang lain mudah menangkap maksud baikmu.',
+          contohSekolah: 'Menyampaikan hasil diskusi kelompok di depan kelas dengan suara lantang yang jelas, tempo tenang, dan bahasa Indonesia yang baik.',
+          dampakIlmiah: 'Berlatih berbicara terstruktur di kelas secara bertahap menghilangkan rasa grogi tampil di depan umum.'
         },
         {
-          elaborasiIlmiah: 'Literasi komunikasi digital (etika netiket) melatih remaja menyadari jejak digital permanen dari setiap komentar yang ditulis di ruang publik maya.',
-          contohSekolah: 'Menghindari kata-kata kasar, huruf kapital berlebihan, atau stiker mengejek di grup komunikasi kelas.',
-          dampakIlmiah: 'Kesadaran etika digital melindungi remaja dari konflik siber dan menjaga reputasi positif di media sosial.'
+          elaborasiIlmiah: 'Di dunia digital, tulisan tidak memiliki nada suara maupun ekspresi wajah sehingga mudah disalahpahami. Pelajar komunikatif menjaga etika mengetik di grup chat agar tetap ramah dan meninggalkan jejak digital yang positif.',
+          contohSekolah: 'Menghindari kata-kata kasar, huruf kapital yang terkesan membentak, atau stiker yang mengejek teman di grup chat kelas.',
+          dampakIlmiah: 'Kesadaran etika berkomunikasi di media sosial melindungimu dari konflik siber dan menjaga nama baikmu.'
         }
       ]
     },
     nasionalis: {
       kerangkaIlmiah: {
-        teori: 'Teori Identitas Sosial (Henri Tajfel, European Journal of Social Psychology) & Civic Engagement in Adolescence (Constance Flanagan)',
-        ringkasanRiset: 'Penelitian keterlibatan kewarganegaraan remaja (civic engagement) membuktikan bahwa rasa bangga terhadap budaya bangsa yang dibarengi kepedulian merawat fasilitas publik membentuk warga negara muda yang bertanggung jawab dan toleran.'
+        teori: 'Psikologi Kebangsaan & Kepedulian Lingkungan Sosial',
+        ringkasanRiset: 'Penelitian keterlibatan generasi muda dalam masyarakat (civic engagement) menunjukkan bahwa rasa bangga terhadap budaya bangsa yang diwujudkan lewat kepedulian merawat lingkungan dan menghormati keberagaman membentuk pelajar yang dewasa, toleran, dan siap memajukan Indonesia.'
       },
       brainstorming: [
         'Budaya daerah, lagu tradisional, atau makanan khas Nusantara apa yang paling kamu banggakan dan sukai?',
@@ -1076,24 +1076,24 @@ window.KARAKTER_UTAMA = [
       ],
       indikatorExtras: [
         {
-          elaborasiIlmiah: 'Simbolisme kolektif dan identitas kebangsaan (Tajfel & Turner) menumbuhkan rasa persatuan melampaui batas suku, agama, ras, dan antargolongan dalam satu ikatan keindonesiaan.',
-          contohSekolah: 'Mengikuti upacara bendera hari Senin dengan sikap sempurna, menyanyikan lagu Indonesia Raya penuh khidmat, dan mengenakan batik dengan bangga.',
-          dampakIlmiah: 'Penghayatan simbol kebangsaan secara positif memperkuat kohesi sosial dan rasa persaudaraan antar-siswa.'
+          elaborasiIlmiah: 'Upacara bendera dan lagu kebangsaan bukan sekadar rutinitas hari Senin, melainkan pengingat bahwa kita berdiri di atas perjuangan para pahlawan. Menghormati simbol negara dengan khidmat menunjukkan rasa syukur dan kebanggaan sebagai pelajar Indonesia.',
+          contohSekolah: 'Mengikuti upacara bendera dengan sikap tegap sempurna, menyanyikan lagu Indonesia Raya penuh semangat, dan mengenakan seragam batik dengan rapi.',
+          dampakIlmiah: 'Penghayatan nilai kebangsaan secara positif menumbuhkan rasa persatuan dan kedisiplinan kolektif di sekolah.'
         },
         {
-          elaborasiIlmiah: 'Multikulturalisme inklusif (Banks, Multicultural Education) memandang keberagaman budaya sebagai kekayaan bersama yang harus dirawat dengan dialog dan saling menghormati.',
-          contohSekolah: 'Berteman akrab dengan siapa saja tanpa membeda-bedakan latar belakang daerah maupun status ekonomi.',
-          dampakIlmiah: 'Interaksi lintas budaya sejak remaja meningkatkan keterbukaan pikiran dan menekan sikap diskriminatif.'
+          elaborasiIlmiah: 'Indonesia kaya akan ratusan suku, bahasa daerah, dan budaya yang semuanya setara dan berharga. Pelajar nasionalis bangga dengan warisan budaya Nusantara sekaligus menghormati teman-teman dari daerah mana pun tanpa membeda-bedakan.',
+          contohSekolah: 'Berteman akrab dengan seluruh teman sekelas tanpa memandang asal daerah, bahasa, maupun latar belakang ekonomi.',
+          dampakIlmiah: 'Bergaul akrab dalam keberagaman sejak remaja melatih pikiran terbuka dan menumbuhkan sikap saling menghormati.'
         },
         {
-          elaborasiIlmiah: 'Etika kewarganegaraan ekologis (Civic Ecology, Krasny) menghubungkan cinta tanah air dengan tanggung jawab merawat ruang publik dan kelestarian lingkungan sekitar.',
-          contohSekolah: 'Menjaga kebersihan ruang kelas, merawat fasilitas umum sekolah, serta mengurangi sampah plastik sekali pakai.',
-          dampakIlmiah: 'Partisipasi remaja menjaga fasilitas bersama menumbuhkan kesadaran tanggung jawab publik jangka panjang.'
+          elaborasiIlmiah: 'Cinta tanah air dimulai dari mencintai dan merawat lingkungan tempat kita berpijak setiap hari. Menjaga kebersihan kelas dan fasilitas umum adalah bukti nyata bahwa kamu peduli pada kenyamanan bersama.',
+          contohSekolah: 'Tidak mencoret-coret meja atau dinding sekolah, merawat tanaman di taman kelas, serta mengurangi sampah plastik sekali pakai.',
+          dampakIlmiah: 'Kebiasaan merawat ruang publik sejak dini membentuk warga negara yang bertanggung jawab menjaga kelestarian alam Indonesia.'
         },
         {
-          elaborasiIlmiah: 'Kontribusi berprestasi (Achievement Citizenship) memaknai nasionalisme modern sebagai semangat belajar tekun untuk mengharumkan nama sekolah dan bangsa.',
-          contohSekolah: 'Menjaga nama baik SMPN 49 Jakarta baik di dalam sekolah, perjalanan pulang, maupun di ruang media sosial.',
-          dampakIlmiah: 'Kebanggaan positif terhadap almamater mendorong pelajar menjauhi tawuran dan perilaku merusak diri.'
+          elaborasiIlmiah: 'Di masa sekarang, wujud bela negara paling nyata bagi seorang pelajar adalah belajar dengan tekun, menjauhi tawuran, dan membawa harum nama baik sekolah serta bangsa melalui karya dan perilaku terpuji.',
+          contohSekolah: 'Menjaga nama baik SMPN 49 Jakarta baik saat berada di lingkungan sekolah, dalam perjalanan pulang, maupun di media sosial.',
+          dampakIlmiah: 'Rasa bangga positif terhadap sekolah mendorong pelajar menjauhi pergaulan negatif dan bersemangat meraih prestasi.'
         }
       ]
     }

@@ -356,12 +356,12 @@ function renderKarakterFullPage() {
         </div>
       </section>
 
-      <!-- 3. Carousel + Backflip 3D Indikator Perilaku Berlandaskan Kerangka Ilmiah -->
+      <!-- 3. Carousel + Backflip 3D Ciri & Kebiasaan Karakter (Bahasa Akrab Remaja SMP) -->
       <section class="space-y-5 pt-2">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
           <div class="space-y-1">
-            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-sky-700">🔬 Kerangka Ilmiah & Psikologi Perkembangan</span>
-            <h3 class="text-2xl sm:text-3xl font-bold text-slate-950">Bedah Indikator ${k.nama} (${indikatorCarouselIdx + 1}/${indList.length})</h3>
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-sky-700">✨ Kenali Ciri & Kebiasaannya</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-slate-950">${indList.length} Ciri Pelajar ${k.nama} (${indikatorCarouselIdx + 1}/${indList.length})</h3>
           </div>
           <div class="flex items-center gap-2.5">
             <button type="button" onclick="moveIndikatorCarousel(-1, ${indList.length})" class="px-5 py-2.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-950 text-sm sm:text-base font-extrabold transition">← Sebelumnya</button>
@@ -371,7 +371,7 @@ function renderKarakterFullPage() {
 
         ${k.kerangkaIlmiah ? `
           <div class="p-6 sm:p-7 rounded-[2rem] bg-gradient-to-r from-sky-50 to-indigo-50/70 space-y-2">
-            <div class="text-sm sm:text-base font-extrabold text-sky-950">📚 Landasan Teori & Jurnal Ilmiah: ${k.kerangkaIlmiah.teori}</div>
+            <div class="text-sm sm:text-base font-extrabold text-sky-950">🧠 Fakta Menarik & Kata Para Ahli tentang ${k.nama}</div>
             <p class="text-base sm:text-lg text-slate-700 leading-relaxed">${k.kerangkaIlmiah.ringkasanRiset}</p>
           </div>
         ` : ''}
@@ -379,15 +379,15 @@ function renderKarakterFullPage() {
         <!-- Kartu Carousel Fokus + Efek Backflip 3D -->
         <div onclick="this.classList.toggle('is-flipped')" class="char-flip-wrap cursor-pointer select-none">
           <div class="char-flip-inner">
-            <!-- SISI DEPAN: KONSEP ILMIAH & PENJELASAN MENDALAM -->
+            <!-- SISI DEPAN: PENJELASAN MENDALAM & PEMAKNAAN DIRI -->
             <div class="char-flip-front p-7 sm:p-10 rounded-[2rem] bg-gradient-to-br from-slate-50 via-white to-sky-100/70 space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-3">
-                  <span class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold uppercase">Indikator ${indikatorCarouselIdx + 1} dari ${indList.length}</span>
+                  <span class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold uppercase">Ciri ke-${indikatorCarouselIdx + 1} dari ${indList.length}</span>
                   <span class="text-xs font-mono font-extrabold px-3 py-1 rounded-full bg-sky-100 text-sky-900">${currInd.kode}</span>
                 </div>
                 <span class="px-4 py-1.5 rounded-full bg-sky-600 text-white text-xs sm:text-sm font-extrabold shadow-sm">
-                  🔄 Ketuk Kartu untuk Melihat Studi Kasus & Praktik
+                  🔄 Ketuk Kartu: Lihat Contoh Nyata di Sekolah
                 </span>
               </div>
 
@@ -400,26 +400,26 @@ function renderKarakterFullPage() {
                   ${indList.map((_, i) => `<span class="h-3 rounded-full transition-all ${i === indikatorCarouselIdx ? 'w-10 bg-amber-400' : 'w-3 bg-slate-300'}"></span>`).join('')}
                 </div>
                 <button type="button" onclick="event.stopPropagation(); moveIndikatorCarousel(1, ${indList.length})" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-sky-50 text-sky-900 text-sm sm:text-base font-extrabold shadow-sm">
-                  Indikator Berikutnya →
+                  Ciri Berikutnya →
                 </button>
               </div>
             </div>
 
-            <!-- SISI BELAKANG (BACKFLIP 3D): MEKANISME PSIKOLOGIS & PRAKTIK NYATA DI SMPN 49 -->
+            <!-- SISI BELAKANG (BACKFLIP 3D): PENGEJAWANTAHAN NYATA DI SMPN 49 & MANFAATNYA -->
             <div class="char-flip-back p-7 sm:p-10 rounded-[2rem] char-mesh-mint space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-900">🌟 Penerapan Nyata & Bukti Empiris (${currInd.dimensi})</span>
-                <span class="px-4 py-1.5 rounded-full bg-emerald-600 text-white text-xs sm:text-sm font-extrabold">↺ Balik ke Konsep</span>
+                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-900">🌟 Wujud Nyata Sikap "${currInd.dimensi}"</span>
+                <span class="px-4 py-1.5 rounded-full bg-emerald-600 text-white text-xs sm:text-sm font-extrabold">↺ Kembali ke Penjelasan</span>
               </div>
 
               <div class="p-6 rounded-3xl bg-white/90 space-y-2">
-                <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-800">🏫 Praktik Konkret di SMPN 49 Jakarta:</div>
+                <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-800">🏫 Contoh Nyata yang Bisa Kamu Lakukan di SMPN 49 Jakarta:</div>
                 <p class="text-lg sm:text-xl text-slate-950 font-bold leading-relaxed">${currInd.contohSekolah}</p>
               </div>
 
               ${currInd.dampakIlmiah ? `
                 <div class="p-6 rounded-3xl bg-white/80 space-y-2">
-                  <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-800">🧠 Dampak Terbukti Menurut Riset:</div>
+                  <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-800">💡 Kenapa Kebiasaan Ini Bikin Kamu Makin Keren?</div>
                   <p class="text-base sm:text-lg text-slate-800 leading-relaxed">${currInd.dampakIlmiah}</p>
                 </div>
               ` : ''}

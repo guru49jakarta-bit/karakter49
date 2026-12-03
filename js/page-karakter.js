@@ -7,13 +7,13 @@ let cameraStream = null;
 let capturedImageBlob = null;
 let indikatorCarouselIdx = 0;
 
-// State Mini Podcast Karakter (Bergantian Perempuan/Laki-Laki & Anti-Putus)
+// State Mini Podcast Karakter (Suara Bahasa Indonesia Asli + Fallback TTS Indonesia Online)
 let charPodcastPlaying = false;
 let charPodcastActiveLine = -1;
 let charPodcastSentences = [];
 let charPodcastKeepAlive = null;
 let charPodcastToken = 0;
-let charPodcastSpeakerLabel = '';
+let charPodcastAudioEl = null;
 
 (function ensureCharStyles() {
   if (document.getElementById('style-char-enhanced')) return;
@@ -73,37 +73,44 @@ if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
-// Penutur Bergantian: Nomor Ganjil (01,03,05,07,09) = Perempuan | Nomor Genap (02,04,06,08) = Laki-laki
-function getAlternatingIndonesianVoice(charNumStr) {
+// Cari suara Bahasa Indonesia asli (bukan bule) dengan prioritas Neural / Google Bahasa Indonesia
+function getBestIndonesianPodcastVoice(charNumStr) {
   const numVal = parseInt(charNumStr, 10) || 1;
   const isFemaleTurn = (numVal % 2 === 1);
-  const label = 'Audio Narator';
 
   if (!('speechSynthesis' in window)) {
-    return { voice: null, label, pitch: isFemaleTurn ? 1.07 : 0.93 };
+    return { voice: null, pitch: 1.0, rate: 0.96 };
   }
 
   const voices = window.speechSynthesis.getVoices();
-  const idVoices = voices.filter(v => v.lang.toLowerCase().includes('id'));
+  // Filter ketat hanya suara dengan kode bahasa Indonesia (id-ID atau id_ID atau nama mengandung Indonesia/Gadis/Ardi)
+  const idVoices = voices.filter(v => {
+    const lang = (v.lang || '').toLowerCase().replace('_', '-');
+    const name = (v.name || '').toLowerCase();
+    return lang === 'id-id' || lang.startsWith('id-') || name.includes('indonesia') || name.includes('gadis') || name.includes('ardi');
+  });
 
   if (idVoices.length > 0) {
-    const femaleVoice = idVoices.find(v => /(gadis|female|woman|google bahasa indonesia)/i.test(v.name));
-    const maleVoice = idVoices.find(v => /(ardi|male|man)/i.test(v.name));
+    // Prioritas suara natural/online (Google Bahasa Indonesia atau Microsoft Gadis/Ardi Online)
+    const femaleId = idVoices.find(v => /(gadis|google bahasa indonesia|female|woman)/i.test(v.name));
+    const maleId = idVoices.find(v => /(ardi|male|man)/i.test(v.name));
 
-    if (isFemaleTurn && femaleVoice) {
-      return { voice: femaleVoice, label, pitch: 1.05 };
+    if (isFemaleTurn && femaleId) {
+      return { voice: femaleId, pitch: 1.0, rate: 0.96 };
     }
-    if (!isFemaleTurn && maleVoice) {
-      return { voice: maleVoice, label, pitch: 0.94 };
+    if (!isFemaleTurn && maleId) {
+      return { voice: maleId, pitch: 0.98, rate: 0.96 };
     }
+    // Jika hanya ada 1 suara Indonesia (misal Google Bahasa Indonesia), gunakan suara asli itu dengan intonasi netral
     return {
       voice: idVoices[0],
-      label,
-      pitch: isFemaleTurn ? 1.08 : 0.92
+      pitch: isFemaleTurn ? 1.02 : 0.93,
+      rate: 0.96
     };
   }
 
-  return { voice: null, label, pitch: isFemaleTurn ? 1.08 : 0.92 };
+  // Jika browser tidak punya suara Indonesia sama sekali, return voice: null agar otomatis pakai Audio TTS Indonesia Asli
+  return { voice: null, pitch: 1.0, rate: 0.96 };
 }
 
 function stopCharPodcastAudio() {
@@ -113,6 +120,11 @@ function stopCharPodcastAudio() {
   if (charPodcastKeepAlive) {
     clearInterval(charPodcastKeepAlive);
     charPodcastKeepAlive = null;
+  }
+  if (charPodcastAudioEl) {
+    charPodcastAudioEl.pause();
+    charPodcastAudioEl.src = '';
+    charPodcastAudioEl = null;
   }
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
@@ -124,6 +136,37 @@ function splitCharPodcastSentences(text) {
     .split(/(?<=[.!?])\s+/)
     .map(s => s.trim())
     .filter(Boolean);
+}
+
+// Fallback Audio Narator Bahasa Indonesia Asli (Suara Perempuan Indonesia Netral seperti Podcast)
+function playIndonesianCloudTTS(sentence, index, token, voiceConfig) {
+  const encoded = encodeURIComponent(sentence);
+  const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=id&client=tw-ob&q=${encoded}`;
+  const audio = new Audio(ttsUrl);
+  charPodcastAudioEl = audio;
+  audio.playbackRate = 1.02;
+
+  audio.onended = () => {
+    if (charPodcastPlaying && token === charPodcastToken) {
+      setTimeout(() => playCharPodcastStep(index + 1, token, voiceConfig), 200);
+    }
+  };
+  audio.onerror = () => {
+    const fallbackMs = Math.max(2600, sentence.split(/\s+/).length * 360);
+    setTimeout(() => {
+      if (charPodcastPlaying && token === charPodcastToken) {
+        playCharPodcastStep(index + 1, token, voiceConfig);
+      }
+    }, fallbackMs);
+  };
+  audio.play().catch(() => {
+    const fallbackMs = Math.max(2600, sentence.split(/\s+/).length * 360);
+    setTimeout(() => {
+      if (charPodcastPlaying && token === charPodcastToken) {
+        playCharPodcastStep(index + 1, token, voiceConfig);
+      }
+    }, fallbackMs);
+  });
 }
 
 function playCharPodcastStep(index, token, voiceConfig) {
@@ -140,35 +183,29 @@ function playCharPodcastStep(index, token, voiceConfig) {
 
   const sentence = charPodcastSentences[index];
 
-  if ('speechSynthesis' in window) {
+  // Hanya gunakan speechSynthesis JIKA benar-benar tersedia suara Bahasa Indonesia asli
+  if ('speechSynthesis' in window && voiceConfig.voice) {
     const utter = new SpeechSynthesisUtterance(sentence);
-    utter.lang = 'id-ID';
-    utter.rate = 0.95;
+    utter.voice = voiceConfig.voice;
+    utter.lang = voiceConfig.voice.lang || 'id-ID';
+    utter.rate = voiceConfig.rate;
     utter.pitch = voiceConfig.pitch;
-    if (voiceConfig.voice) utter.voice = voiceConfig.voice;
 
     utter.onend = () => {
       if (charPodcastPlaying && token === charPodcastToken) {
-        setTimeout(() => playCharPodcastStep(index + 1, token, voiceConfig), 220);
+        setTimeout(() => playCharPodcastStep(index + 1, token, voiceConfig), 200);
       }
     };
     utter.onerror = () => {
-      const fallbackMs = Math.max(2800, sentence.split(/\s+/).length * 380);
-      setTimeout(() => {
-        if (charPodcastPlaying && token === charPodcastToken) {
-          playCharPodcastStep(index + 1, token, voiceConfig);
-        }
-      }, fallbackMs);
+      if (charPodcastPlaying && token === charPodcastToken) {
+        playIndonesianCloudTTS(sentence, index, token, voiceConfig);
+      }
     };
 
     window.speechSynthesis.speak(utter);
   } else {
-    const fallbackMs = Math.max(2800, sentence.split(/\s+/).length * 380);
-    setTimeout(() => {
-      if (charPodcastPlaying && token === charPodcastToken) {
-        playCharPodcastStep(index + 1, token, voiceConfig);
-      }
-    }, fallbackMs);
+    // Otomatis gunakan suara narator Bahasa Indonesia asli agar tidak pernah terbaca logat bule
+    playIndonesianCloudTTS(sentence, index, token, voiceConfig);
   }
 }
 
@@ -186,8 +223,7 @@ function toggleCharPodcast(kode) {
     window.speechSynthesis.cancel();
   }
 
-  const voiceConfig = getAlternatingIndonesianVoice(k.num);
-  charPodcastSpeakerLabel = voiceConfig.label;
+  const voiceConfig = getBestIndonesianPodcastVoice(k.num);
   charPodcastToken++;
   const currentToken = charPodcastToken;
   charPodcastPlaying = true;
@@ -214,8 +250,8 @@ function updateCharPodcastUI() {
     ? '<span>⏸️</span><span>Jeda Suara</span>'
     : '<span>▶️</span><span>Dengarkan Podcast</span>';
   statusEl.textContent = charPodcastPlaying
-    ? `🎙️ ${charPodcastSpeakerLabel}`
-    : `🎧 ${charPodcastSpeakerLabel} • Subtitle Aktif`;
+    ? '🎙️ Sedang Diputar • Audio Narator Indonesia'
+    : '🎧 Audio Narator Indonesia • Subtitle Aktif';
 
   subBox.innerHTML = charPodcastSentences.map((line, i) => {
     const isActive = charPodcastPlaying && i === charPodcastActiveLine;
@@ -264,8 +300,7 @@ function renderKarakterFullPage() {
   const imgUrl = window.MEDIA_VISUAL.karakter[k.kode];
   const relatedMedia = window.APP.mediaList.filter(m => m.target_tipe === 'karakter' && m.target_kode === k.kode);
   const podcastLines = splitCharPodcastSentences(k.mentorIntro.mengapaPenting);
-  const defaultSpeaker = getAlternatingIndonesianVoice(k.num).label;
-
+  
   document.getElementById('karakter-page-progress').textContent = `Progres: ${stats.pct}% ${stats.hasBadge ? '🏅' : ''}`;
 
   document.getElementById('karakter-page-banner').innerHTML = `
@@ -311,7 +346,7 @@ function renderKarakterFullPage() {
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider">🎙️ Podcast Karakter ${k.num}</span>
-              <span id="char-podcast-status" class="text-xs sm:text-sm font-extrabold text-sky-900">🎧 ${defaultSpeaker} • Subtitle Aktif</span>
+              <span id="char-podcast-status" class="text-xs sm:text-sm font-extrabold text-sky-900">🎧 Audio Narator Indonesia • Subtitle Aktif</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight">Obrolan Santai: Mengapa ${k.nama} Penting?</h2>
           </div>

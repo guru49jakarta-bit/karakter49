@@ -7,11 +7,10 @@ let cameraStream = null;
 let capturedImageBlob = null;
 let indikatorCarouselIdx = 0;
 
-// State Mini Podcast Karakter (Suara Bahasa Indonesia Asli + Fallback TTS Indonesia Online)
+// State Podcast Dialog 2 Host (Raka & Naya - Ala NotebookLM 1-2 Menit)
 let charPodcastPlaying = false;
 let charPodcastActiveLine = -1;
-let charPodcastSentences = [];
-let charPodcastKeepAlive = null;
+let charPodcastDialog = [];
 let charPodcastToken = 0;
 let charPodcastAudioEl = null;
 
@@ -68,59 +67,10 @@ let charPodcastAudioEl = null;
   document.head.appendChild(style);
 })();
 
-if ('speechSynthesis' in window) {
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-}
-
-// Cari suara Bahasa Indonesia asli (bukan bule) dengan prioritas Neural / Google Bahasa Indonesia
-function getBestIndonesianPodcastVoice(charNumStr) {
-  const numVal = parseInt(charNumStr, 10) || 1;
-  const isFemaleTurn = (numVal % 2 === 1);
-
-  if (!('speechSynthesis' in window)) {
-    return { voice: null, pitch: 1.0, rate: 0.96 };
-  }
-
-  const voices = window.speechSynthesis.getVoices();
-  // Filter ketat hanya suara dengan kode bahasa Indonesia (id-ID atau id_ID atau nama mengandung Indonesia/Gadis/Ardi)
-  const idVoices = voices.filter(v => {
-    const lang = (v.lang || '').toLowerCase().replace('_', '-');
-    const name = (v.name || '').toLowerCase();
-    return lang === 'id-id' || lang.startsWith('id-') || name.includes('indonesia') || name.includes('gadis') || name.includes('ardi');
-  });
-
-  if (idVoices.length > 0) {
-    // Prioritas suara natural/online (Google Bahasa Indonesia atau Microsoft Gadis/Ardi Online)
-    const femaleId = idVoices.find(v => /(gadis|google bahasa indonesia|female|woman)/i.test(v.name));
-    const maleId = idVoices.find(v => /(ardi|male|man)/i.test(v.name));
-
-    if (isFemaleTurn && femaleId) {
-      return { voice: femaleId, pitch: 1.0, rate: 0.96 };
-    }
-    if (!isFemaleTurn && maleId) {
-      return { voice: maleId, pitch: 0.98, rate: 0.96 };
-    }
-    // Jika hanya ada 1 suara Indonesia (misal Google Bahasa Indonesia), gunakan suara asli itu dengan intonasi netral
-    return {
-      voice: idVoices[0],
-      pitch: isFemaleTurn ? 1.02 : 0.93,
-      rate: 0.96
-    };
-  }
-
-  // Jika browser tidak punya suara Indonesia sama sekali, return voice: null agar otomatis pakai Audio TTS Indonesia Asli
-  return { voice: null, pitch: 1.0, rate: 0.96 };
-}
-
 function stopCharPodcastAudio() {
   charPodcastToken++;
   charPodcastPlaying = false;
   charPodcastActiveLine = -1;
-  if (charPodcastKeepAlive) {
-    clearInterval(charPodcastKeepAlive);
-    charPodcastKeepAlive = null;
-  }
   if (charPodcastAudioEl) {
     charPodcastAudioEl.pause();
     charPodcastAudioEl.src = '';
@@ -131,48 +81,19 @@ function stopCharPodcastAudio() {
   }
 }
 
-function splitCharPodcastSentences(text) {
-  return text
-    .split(/(?<=[.!?])\s+/)
-    .map(s => s.trim())
-    .filter(Boolean);
+function getCharPodcastDialog(k) {
+  if (Array.isArray(k.podcastDialog) && k.podcastDialog.length > 0) {
+    return k.podcastDialog;
+  }
+  return [
+    { host: 'Naya', teks: k.mentorIntro.mengapaPenting }
+  ];
 }
 
-// Fallback Audio Narator Bahasa Indonesia Asli (Suara Perempuan Indonesia Netral seperti Podcast)
-function playIndonesianCloudTTS(sentence, index, token, voiceConfig) {
-  const encoded = encodeURIComponent(sentence);
-  const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=id&client=tw-ob&q=${encoded}`;
-  const audio = new Audio(ttsUrl);
-  charPodcastAudioEl = audio;
-  audio.playbackRate = 1.02;
-
-  audio.onended = () => {
-    if (charPodcastPlaying && token === charPodcastToken) {
-      setTimeout(() => playCharPodcastStep(index + 1, token, voiceConfig), 200);
-    }
-  };
-  audio.onerror = () => {
-    const fallbackMs = Math.max(2600, sentence.split(/\s+/).length * 360);
-    setTimeout(() => {
-      if (charPodcastPlaying && token === charPodcastToken) {
-        playCharPodcastStep(index + 1, token, voiceConfig);
-      }
-    }, fallbackMs);
-  };
-  audio.play().catch(() => {
-    const fallbackMs = Math.max(2600, sentence.split(/\s+/).length * 360);
-    setTimeout(() => {
-      if (charPodcastPlaying && token === charPodcastToken) {
-        playCharPodcastStep(index + 1, token, voiceConfig);
-      }
-    }, fallbackMs);
-  });
-}
-
-function playCharPodcastStep(index, token, voiceConfig) {
+function playPodcastTurn(index, token) {
   if (!charPodcastPlaying || token !== charPodcastToken) return;
 
-  if (index >= charPodcastSentences.length) {
+  if (index >= charPodcastDialog.length) {
     stopCharPodcastAudio();
     updateCharPodcastUI();
     return;
@@ -181,37 +102,44 @@ function playCharPodcastStep(index, token, voiceConfig) {
   charPodcastActiveLine = index;
   updateCharPodcastUI();
 
-  const sentence = charPodcastSentences[index];
+  const turn = charPodcastDialog[index];
+  const encoded = encodeURIComponent(turn.teks);
+  const ttsUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=id&q=${encoded}`;
 
-  // Hanya gunakan speechSynthesis JIKA benar-benar tersedia suara Bahasa Indonesia asli
-  if ('speechSynthesis' in window && voiceConfig.voice) {
-    const utter = new SpeechSynthesisUtterance(sentence);
-    utter.voice = voiceConfig.voice;
-    utter.lang = voiceConfig.voice.lang || 'id-ID';
-    utter.rate = voiceConfig.rate;
-    utter.pitch = voiceConfig.pitch;
+  const audio = new Audio();
+  audio.crossOrigin = 'anonymous';
+  audio.src = ttsUrl;
+  charPodcastAudioEl = audio;
+  audio.playbackRate = turn.host === 'Raka' ? 1.02 : 1.06;
 
-    utter.onend = () => {
+  audio.onended = () => {
+    if (charPodcastPlaying && token === charPodcastToken) {
+      setTimeout(() => playPodcastTurn(index + 1, token), 280);
+    }
+  };
+
+  audio.onerror = () => {
+    const readMs = Math.max(3200, turn.teks.split(/\s+/).length * 360);
+    setTimeout(() => {
       if (charPodcastPlaying && token === charPodcastToken) {
-        setTimeout(() => playCharPodcastStep(index + 1, token, voiceConfig), 200);
+        playPodcastTurn(index + 1, token);
       }
-    };
-    utter.onerror = () => {
-      if (charPodcastPlaying && token === charPodcastToken) {
-        playIndonesianCloudTTS(sentence, index, token, voiceConfig);
-      }
-    };
+    }, readMs);
+  };
 
-    window.speechSynthesis.speak(utter);
-  } else {
-    // Otomatis gunakan suara narator Bahasa Indonesia asli agar tidak pernah terbaca logat bule
-    playIndonesianCloudTTS(sentence, index, token, voiceConfig);
-  }
+  audio.play().catch(() => {
+    const readMs = Math.max(3200, turn.teks.split(/\s+/).length * 360);
+    setTimeout(() => {
+      if (charPodcastPlaying && token === charPodcastToken) {
+        playPodcastTurn(index + 1, token);
+      }
+    }, readMs);
+  });
 }
 
 function toggleCharPodcast(kode) {
   const k = window.KARAKTER_UTAMA.find(x => x.kode === kode) || window.KARAKTER_UTAMA[0];
-  charPodcastSentences = splitCharPodcastSentences(k.mentorIntro.mengapaPenting);
+  charPodcastDialog = getCharPodcastDialog(k);
 
   if (charPodcastPlaying) {
     stopCharPodcastAudio();
@@ -219,23 +147,42 @@ function toggleCharPodcast(kode) {
     return;
   }
 
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
-
-  const voiceConfig = getBestIndonesianPodcastVoice(k.num);
+  stopCharPodcastAudio();
   charPodcastToken++;
   const currentToken = charPodcastToken;
   charPodcastPlaying = true;
 
-  charPodcastKeepAlive = setInterval(() => {
-    if ('speechSynthesis' in window && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
-      window.speechSynthesis.pause();
-      window.speechSynthesis.resume();
-    }
-  }, 8000);
+  const mp3Path = `assets/audio/${k.kode}.mp3`;
+  const testMp3 = new Audio(mp3Path);
 
-  playCharPodcastStep(0, currentToken, voiceConfig);
+  testMp3.oncanplaythrough = () => {
+    if (!charPodcastPlaying || currentToken !== charPodcastToken) return;
+    charPodcastAudioEl = testMp3;
+    charPodcastActiveLine = 0;
+    updateCharPodcastUI();
+
+    const totalLines = charPodcastDialog.length;
+    testMp3.ontimeupdate = () => {
+      if (!testMp3.duration || !charPodcastPlaying) return;
+      const ratio = testMp3.currentTime / testMp3.duration;
+      const estIdx = Math.min(totalLines - 1, Math.floor(ratio * totalLines));
+      if (estIdx !== charPodcastActiveLine) {
+        charPodcastActiveLine = estIdx;
+        updateCharPodcastUI();
+      }
+    };
+    testMp3.onended = () => {
+      stopCharPodcastAudio();
+      updateCharPodcastUI();
+    };
+    testMp3.play();
+  };
+
+  testMp3.onerror = () => {
+    if (charPodcastPlaying && currentToken === charPodcastToken) {
+      playPodcastTurn(0, currentToken);
+    }
+  };
 }
 
 function updateCharPodcastUI() {
@@ -247,24 +194,32 @@ function updateCharPodcastUI() {
 
   wrap.classList.toggle('is-playing', charPodcastPlaying);
   btn.innerHTML = charPodcastPlaying
-    ? '<span>⏸️</span><span>Jeda Suara</span>'
-    : '<span>▶️</span><span>Dengarkan Podcast</span>';
-  statusEl.textContent = charPodcastPlaying
-    ? '🎙️ Sedang Diputar • Audio Narator Indonesia'
-    : '🎧 Audio Narator Indonesia • Subtitle Aktif';
+    ? '<span>⏸️</span><span>Jeda Podcast</span>'
+    : '<span>▶️</span><span>Putar Podcast (1–2 Menit)</span>';
 
-  subBox.innerHTML = charPodcastSentences.map((line, i) => {
+  const activeTurn = charPodcastDialog[charPodcastActiveLine];
+  statusEl.textContent = charPodcastPlaying && activeTurn
+    ? `🎙️ Sedang Bicara: ${activeTurn.host} • Obrolan Remaja 49`
+    : '🎧 Podcast Remaja 49 (Raka & Naya) • Durasi ±1,5 Menit';
+
+  subBox.innerHTML = charPodcastDialog.map((item, i) => {
     const isActive = charPodcastPlaying && i === charPodcastActiveLine;
+    const isRaka = item.host === 'Raka';
     return `
-      <p class="px-4 py-2.5 rounded-2xl transition-all duration-300 text-lg sm:text-xl leading-relaxed ${
+      <div class="p-4 rounded-2xl transition-all duration-300 flex items-start gap-3.5 ${
         isActive
-          ? 'bg-amber-300/90 text-slate-950 font-extrabold shadow-sm scale-[1.01]'
+          ? 'bg-amber-300/90 text-slate-950 shadow-sm scale-[1.01]'
           : charPodcastPlaying
-            ? 'text-slate-400 font-medium'
-            : 'text-slate-800 font-semibold'
+            ? 'bg-white/50 text-slate-500'
+            : 'bg-white/85 text-slate-800'
       }">
-        ${isActive ? '🔊 ' : ''}${line}
-      </p>
+        <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase shrink-0 mt-0.5 ${
+          isRaka ? 'bg-sky-600 text-white' : 'bg-amber-500 text-slate-950'
+        }">${item.host}</span>
+        <p class="text-base sm:text-lg leading-relaxed ${isActive ? 'font-extrabold' : 'font-semibold'}">
+          ${isActive ? '🔊 ' : ''}${item.teks}
+        </p>
+      </div>
     `;
   }).join('');
 }
@@ -299,8 +254,7 @@ function renderKarakterFullPage() {
   const prog = window.APP.progressMap[k.kode] || {};
   const imgUrl = window.MEDIA_VISUAL.karakter[k.kode];
   const relatedMedia = window.APP.mediaList.filter(m => m.target_tipe === 'karakter' && m.target_kode === k.kode);
-  const podcastLines = splitCharPodcastSentences(k.mentorIntro.mengapaPenting);
-  
+
   document.getElementById('karakter-page-progress').textContent = `Progres: ${stats.pct}% ${stats.hasBadge ? '🏅' : ''}`;
 
   document.getElementById('karakter-page-banner').innerHTML = `
@@ -331,7 +285,7 @@ function renderKarakterFullPage() {
 
   const body = document.getElementById('karakter-page-body');
 
-  // ==================== TAB 1: MEDIA GURU + PODCAST + BRAINSTORMING + CAROUSEL & BACKFLIP INDIKATOR ====================
+  // ==================== TAB 1: MEDIA GURU + PODCAST 2 HOST + BRAINSTORMING + CAROUSEL & BACKFLIP ====================
   if (window.APP.activeKarakterTab === 1) {
     const indList = k.indikatorDetail || [];
     const currInd = indList[indikatorCarouselIdx] || indList[0];
@@ -340,13 +294,13 @@ function renderKarakterFullPage() {
       <!-- 0. Materi Pengayaan Guru di Paling Atas -->
       ${renderMediaEmbedSection(relatedMedia)}
 
-      <!-- 1. Mini Podcast Obrolan Santai (Penutur Bergantian Perempuan/Laki-Laki) -->
+      <!-- 1. Podcast Obrolan Santai Remaja (Raka & Naya • 1-2 Menit) -->
       <section id="char-podcast-wrap" class="p-7 sm:p-10 rounded-[2rem] char-mesh-warm space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider">🎙️ Podcast Karakter ${k.num}</span>
-              <span id="char-podcast-status" class="text-xs sm:text-sm font-extrabold text-sky-900">🎧 Audio Narator Indonesia • Subtitle Aktif</span>
+              <span id="char-podcast-status" class="text-xs sm:text-sm font-extrabold text-sky-900">🎧 Podcast Remaja 49 (Raka & Naya) • Durasi ±1,5 Menit</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight">Obrolan Santai: Mengapa ${k.nama} Penting?</h2>
           </div>
@@ -361,21 +315,24 @@ function renderKarakterFullPage() {
             </div>
 
             <button type="button" id="btn-char-podcast" onclick="toggleCharPodcast('${k.kode}')" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-sm sm:text-base font-extrabold shadow-md transition flex items-center gap-2">
-              <span>▶️</span><span>Dengarkan Podcast</span>
+              <span>▶️</span><span>Putar Podcast (1–2 Menit)</span>
             </button>
           </div>
         </div>
 
-        <div id="char-podcast-subtitles" class="p-5 sm:p-6 rounded-3xl bg-white/80 space-y-2">
-          ${podcastLines.map(line => `
-            <p class="px-4 py-2.5 rounded-2xl text-lg sm:text-xl leading-relaxed text-slate-800 font-semibold">
-              ${line}
-            </p>
+        <div id="char-podcast-subtitles" class="max-h-96 overflow-y-auto thin-scroll pr-1 space-y-2.5">
+          ${getCharPodcastDialog(k).map(item => `
+            <div class="p-4 rounded-2xl bg-white/85 text-slate-800 flex items-start gap-3.5">
+              <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase shrink-0 mt-0.5 ${
+                item.host === 'Raka' ? 'bg-sky-600 text-white' : 'bg-amber-500 text-slate-950'
+              }">${item.host}</span>
+              <p class="text-base sm:text-lg leading-relaxed font-semibold">${item.teks}</p>
+            </div>
           `).join('')}
         </div>
       </section>
 
-      <!-- 2. Ajak Pikir / Brainstorming Diri (5–7 Pertanyaan Kontekstual Remaja SMP) -->
+      <!-- 2. Ajak Pikir / Brainstorming Diri (6 Pertanyaan Kontekstual Remaja SMP) -->
       <section class="p-7 sm:p-10 rounded-[2rem] char-mesh-sky space-y-5">
         <div class="space-y-1">
           <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-indigo-800">💡 Ajak Pikir (Brainstorming Diri • ${k.mentorIntro.brainstorming.length} Pemantik)</span>
@@ -391,7 +348,7 @@ function renderKarakterFullPage() {
         </div>
       </section>
 
-      <!-- 3. Carousel + Backflip 3D Ciri & Kebiasaan Karakter (Bahasa Akrab Remaja SMP) -->
+      <!-- 3. Carousel + Backflip 3D Ciri & Kebiasaan Karakter -->
       <section class="space-y-5 pt-2">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
           <div class="space-y-1">
@@ -414,7 +371,7 @@ function renderKarakterFullPage() {
         <!-- Kartu Carousel Fokus + Efek Backflip 3D -->
         <div onclick="this.classList.toggle('is-flipped')" class="char-flip-wrap cursor-pointer select-none">
           <div class="char-flip-inner">
-            <!-- SISI DEPAN: PENJELASAN MENDALAM & PEMAKNAAN DIRI -->
+            <!-- SISI DEPAN -->
             <div class="char-flip-front p-7 sm:p-10 rounded-[2rem] bg-gradient-to-br from-slate-50 via-white to-sky-100/70 space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-3">
@@ -428,7 +385,7 @@ function renderKarakterFullPage() {
 
               <h4 class="text-2xl sm:text-3xl font-bold text-slate-950 leading-tight">${currInd.dimensi}</h4>
               <p class="text-lg sm:text-xl font-extrabold text-sky-950 leading-snug">${currInd.teks}</p>
-              <p class="text-lg text-slate-700 leading-relaxed">${currInd.elaborasiIlmiah}</p>
+              <p class="text-lg text-slate-700 leading-relaxed">${currInd.elaborasiIlmiah || ''}</p>
 
               <div class="flex flex-wrap items-center justify-between gap-3 pt-3">
                 <div class="flex gap-2">
@@ -440,7 +397,7 @@ function renderKarakterFullPage() {
               </div>
             </div>
 
-            <!-- SISI BELAKANG (BACKFLIP 3D): PENGEJAWANTAHAN NYATA DI SMPN 49 & MANFAATNYA -->
+            <!-- SISI BELAKANG (BACKFLIP 3D) -->
             <div class="char-flip-back p-7 sm:p-10 rounded-[2rem] char-mesh-mint space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-900">🌟 Wujud Nyata Sikap "${currInd.dimensi}"</span>
@@ -449,7 +406,7 @@ function renderKarakterFullPage() {
 
               <div class="p-6 rounded-3xl bg-white/90 space-y-2">
                 <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-800">🏫 Contoh Nyata yang Bisa Kamu Lakukan di SMPN 49 Jakarta:</div>
-                <p class="text-lg sm:text-xl text-slate-950 font-bold leading-relaxed">${currInd.contohSekolah}</p>
+                <p class="text-lg sm:text-xl text-slate-950 font-bold leading-relaxed">${currInd.contohSekolah || currInd.teks}</p>
               </div>
 
               ${currInd.dampakIlmiah ? `

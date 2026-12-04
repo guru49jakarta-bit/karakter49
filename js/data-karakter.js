@@ -1110,3 +1110,98 @@ window.KARAKTER_UTAMA = [
     }));
   });
 })();
+
+// ==================== NASKAH DIALOG PODCAST 2 HOST (RAKA & NAYA - 9 KARAKTER) ====================
+(function attachPodcastScripts() {
+  if (!window.KARAKTER_UTAMA) return;
+
+  const PODCAST_SCRIPTS = {
+    religius: [
+      { host: 'Naya', teks: 'Halo teman-teman SMPN 49 Jakarta! Balik lagi bareng aku Naya dan rekan siaranku, Raka. Hari ini kita bakal ngobrolin karakter pertama yang jadi fondasi semuanya, yaitu Religius.' },
+      { host: 'Raka', teks: 'Nah, kadang kalau dengar kata religius, anak SMP suka mikirnya cuma soal rajin ibadah ritual aja ya, Nay. Padahal sebenarnya jauh lebih luas dari itu!' },
+      { host: 'Naya', teks: 'Betul banget, Rak! Ibadah tepat waktu saat bel istirahat berbunyi itu penting, karena melatih kita mengendalikan diri. Tapi ujian aslinya justru kelihatan pas kita bergaul sama teman.' },
+      { host: 'Raka', teks: 'Setuju! Misalnya, gimana sikap kita pas ada teman yang berbeda agama lagi berdoa, atau gimana tutur kata kita di grup WhatsApp kelas pas lagi kesal sama teman.' },
+      { host: 'Naya', teks: 'Iya tuh! Kalau rajin ibadah tapi mulutnya masih suka ngejek fisik teman atau nyebar gosip, berarti nilai religiusnya belum nyampe ke hati.' },
+      { host: 'Raka', teks: 'Dan yang paling keren, orang yang religius itu punya alarm internal. Walaupun nggak ada guru piket atau orang tua yang ngawasin, dia tetap jaga sikap karena sadar Tuhan selalu melihat.' },
+      { host: 'Naya', teks: 'Jadi mulai hari ini, yuk kita biasakan senyum, salam, sapa, jaga ketenangan saat teman beribadah, dan selalu bersyukur dalam setiap langkah kita di sekolah!' }
+    ],
+    jujur: [
+      { host: 'Raka', teks: 'Halo sobat 49! Pernah nggak sih kalian deg-degan pas ulangan, terus teman sebelah ngasih kode jawaban? Nah, hari ini aku Raka dan Naya bakal bedah karakter Jujur!' },
+      { host: 'Naya', teks: 'Aduh, itu dilema klasik banget di kelas, Rak! Kadang rasanya pengen nyontek biar nilai aman, tapi sebenarnya pas kita nyontek, kita lagi nipu kemampuan diri sendiri.' },
+      { host: 'Raka', teks: 'Bener banget! Nilai 95 hasil nyalin itu rasanya hampa, beda jauh sama nilai 80 hasil mikir keras sendiri. Lagipula, guru ngasih ulangan kan buat ngukur bagian mana yang belum kita paham.' },
+      { host: 'Naya', teks: 'Selain soal ujian, jujur juga diuji pas kita bikin kesalahan. Misalnya nggak sengaja mecahin alat lab IPA atau telat datang ke sekolah.' },
+      { host: 'Raka', teks: 'Nah! Pelajar yang berkarakter jujur nggak bakal nyari kambing hitam atau ngarang alasan palsu. Berani ngaku salah itu justru bikin guru dan teman makin respek lho!' },
+      { host: 'Naya', teks: 'Sama satu lagi, Rak: kejujuran dalam kelompok! Jangan sampai nama kita numpang di tugas kelompok padahal nggak ikut ngerjain apa-apa.' },
+      { host: 'Raka', teks: 'Setuju! Ingat ya teman-teman, kepercayaan itu mahal harganya. Sekali kita jaga kejujuran dari hal kecil, orang lain bakal percaya sama kita seumur hidup.' }
+    ],
+    disiplin: [
+      { host: 'Naya', teks: 'Selamat datang lagi di Podcast Karakter 49! Kali ini aku Naya bareng Raka mau bahas karakter yang sering dianggap kaku, padahal kunci sukses orang hebat: Disiplin!' },
+      { host: 'Raka', teks: 'Jujur aja ya, Nay, banyak yang mikir disiplin itu cuma soal takut kena poin pelanggaran kalau telat masuk gerbang sekolah atau atribut seragam kurang lengkap.' },
+      { host: 'Naya', teks: 'Padahal, disiplin itu sebenarnya bentuk sayang kita sama diri sendiri! Bayangin kalau malam sebelumnya kita udah nyiapin buku dan seragam, pagi harinya pasti berangkat ke sekolah dengan tenang tanpa panik.' },
+      { host: 'Raka', teks: 'Iya, dan di zaman sekarang tantangan disiplin terbesar kita itu ada di layar HP! Niatnya cuma buka notif lima menit, eh tahu-tahu udah jam sebelas malam dan PR belum disentuh.' },
+      { host: 'Naya', teks: 'Riset otak juga nunjukin lho, Rak, kalau kita belajar tanpa gangguan notifikasi HP, materi pelajaran masuk ke otak 40 persen lebih cepat!' },
+      { host: 'Raka', teks: 'Keren banget! Disiplin juga kelihatan dari tanggung jawab kita saat piket kelas atau ngumpulin tugas tepat sebelum tenggat waktu habis.' },
+      { host: 'Naya', teks: 'Yuk mulai hari ini kita latih disiplin bukan karena diawasi guru, tapi karena kita mau jadi pribadi yang teratur dan siap meraih cita-cita!' }
+    ],
+    tangguh: [
+      { host: 'Raka', teks: 'Halo teman-teman SMPN 49! Pernah nggak kalian ngelihat soal IPA atau Matematika yang panjang banget, terus langsung mikir, "Duh, aku kayaknya nggak bakal bisa deh"? Nah, kita bahas karakter Tangguh!' },
+      { host: 'Naya', teks: 'Aku sering banget ngalamin itu, Rak! Tapi ternyata menurut penelitian ilmuwan otak, rasa pusing pas mikir soal sulit itu tanda sel-sel otak kita lagi nyambungin jalur baru biar makin pintar!' },
+      { host: 'Raka', teks: 'Wah, keren banget faktanya! Jadi kalau kita langsung nyerah di percobaan pertama, otak kita batal berkembang dong ya?' },
+      { host: 'Naya', teks: 'Persis! Makanya pelajar yang tangguh selalu ganti kalimat "Aku nggak bisa" jadi "Aku belum bisa, aku mau coba cara lain dulu".' },
+      { host: 'Raka', teks: 'Terus ketangguhan juga penting banget pas nilai ulangan kita belum memuaskan atau pas presentasi kelompok kita dikritik di depan kelas.' },
+      { host: 'Naya', teks: 'Betul! Kegagalan itu bukan akhir dunia, melainkan peta petunjuk bagian mana yang harus kita perbaiki. Ikut remedial dengan semangat itu salah satu wujud nyata karakter tangguh.' },
+      { host: 'Raka', teks: 'Jadi buat sobat 49 yang lagi berjuang nyelesain proyek atau materi sulit, tarik napas, tetap fokus, dan jangan berhenti sebelum garis finis!' }
+    ],
+    kritis: [
+      { host: 'Naya', teks: 'Halo sobat 49! Setiap hari layar HP kita dibanjiri ribuan video viral, potongan berita, dan pesan berantai di grup WhatsApp. Hari ini aku Naya dan Raka bakal bahas karakter Kritis!' },
+      { host: 'Raka', teks: 'Penting banget nih, Nay! Sekarang tuh gampang banget orang terpancing emosi cuma gara-gara judul video yang heboh, padahal isinya dipotong atau bahkan hoaks.' },
+      { host: 'Naya', teks: 'Nah, pelajar yang kritis punya kebiasaan berhenti sejenak sebelum nge-share. Dia selalu nanya: "Ini sumbernya dari mana? Mana buktinya? Masuk akal nggak?"' },
+      { host: 'Raka', teks: 'Selain anti-hoaks, berpikir kritis juga bikin kita nggak gampang ikut-ikutan arus teman tanpa mikir panjang. Kita bisa bedain mana fakta yang punya data dan mana yang baru sekadar opini.' },
+      { host: 'Naya', teks: 'Tapi ingat ya, Rak, kritis itu beda sama nyinyir atau suka ngerendahin pendapat teman saat diskusi kelas!' },
+      { host: 'Raka', teks: 'Setuju banget! Orang yang benar-benar kritis justru menyampaikan argumennya dengan santun, pakai data yang jelas, dan berani nanya "mengapa" dan "bagaimana" buat nemuin kebenaran.' },
+      { host: 'Naya', teks: 'Yuk biasakan cek fakta sebelum percaya, supaya kita jadi generasi muda SMPN 49 yang cerdas dan nggak gampang dibohongi informasi palsu!' }
+    ],
+    kreatif: [
+      { host: 'Raka', teks: 'Halo teman-teman! Banyak yang mengira karakter Kreatif itu cuma milik anak yang jago gambar atau main musik. Benar nggak sih, Nay?' },
+      { host: 'Naya', teks: 'Nggak dong, Rak! Kreatif itu artinya kemampuan nemuin cara baru atau solusi segar buat memecahkan masalah sehari-hari, di pelajaran apa pun!' },
+      { host: 'Raka', teks: 'Oh iya, kayak pas kita bikin cara menghafal rumus IPA pakai singkatan lucu, atau pas nyulap botol plastik bekas jadi alat peraga yang berguna.' },
+      { host: 'Naya', teks: 'Nah, itu dia! Orang kreatif nggak gampang mentok di satu cara lama. Kalau rencana A buntu, dia langsung mikirin rencana B dan rencana C.' },
+      { host: 'Raka', teks: 'Tapi kadang ide kreatif suka mati duluan gara-gara kita takut diketawain teman kalau ide kita beda dari yang lain.' },
+      { host: 'Naya', teks: 'Makanya kita harus berani nyoba! Yang penting karyanya orisinal buatan pikiran sendiri, bukan hasil copas mentah-mentah karya orang lain, terus mau nyempurnain kalau masih ada kekurangan.' },
+      { host: 'Raka', teks: 'Setuju! Yuk berani tuangkan ide-ide unikmu lewat poster, proyek kelas, dan solusi nyata di SMPN 49 Jakarta!' }
+    ],
+    kolaboratif: [
+      { host: 'Naya', teks: 'Halo sobat 49! Siapa di sini yang kalau ada tugas kelompok, yang kerja cuma satu-dua orang sementara sisanya cuma nitip nama? Hari ini aku Naya dan Raka bakal bahas karakter Kolaboratif!' },
+      { host: 'Raka', teks: 'Waduh, itu sering banget kejadian, Nay! Padahal esensi kerja kelompok itu bukan memindahkan beban ke satu orang, tapi menggabungkan kekuatan tiap anggota.' },
+      { host: 'Naya', teks: 'Betul banget! Ada teman yang jago nyari materi, ada yang rapi nulis, ada yang jago desain slide, dan ada yang percaya diri presentasi. Kalau dibagi adil, tugas berat jadi terasa ringan.' },
+      { host: 'Raka', teks: 'Dan kunci utamanya ada dua: tanggung jawab nuntasin bagian masing-masing, serta ringan tangan bantu teman sekelompok yang lagi kesulitan.' },
+      { host: 'Naya', teks: 'Gimana kalau di tengah diskusi kelompok ada perbedaan pendapat yang bikin suasana panas, Rak?' },
+      { host: 'Raka', teks: 'Pelajar kolaboratif nggak bakal ngotot menang sendiri. Kita ajak musyawarah dengan kepala dingin buat nyari jalan tengah terbaik demi keberhasilan tim.' },
+      { host: 'Naya', teks: 'Ingat ya teman-teman, sendirian kita bisa melangkah cepat, tapi bersama tim yang kompak kita bisa melangkah jauh lebih hebat!' }
+    ],
+    komunikatif: [
+      { host: 'Raka', teks: 'Halo teman-teman SMPN 49! Pernah nggak terjadi salah paham di grup chat kelas cuma gara-gara pilihan kata atau tanda baca yang kurang pas? Nah, hari ini kita bahas karakter Komunikatif!' },
+      { host: 'Naya', teks: 'Sering banget, Rak! Karena di chat itu nggak kelihatan ekspresi wajah maupun nada suara, kalimat biasa aja kadang bisa dikira lagi marah atau nyindir.' },
+      { host: 'Raka', teks: 'Makanya komunikatif itu bukan cuma soal berani ngomong lantang saat presentasi di depan kelas, tapi juga soal cara kita nyimak orang lain dan milih kata yang santun.' },
+      { host: 'Naya', teks: 'Iya tuh! Coba bayangin kalau kita lagi cerita serius, tapi teman kita malah sibuk main HP. Rasanya pasti nggak dihargai kan? Jadi pendengar yang baik itu langkah pertama komunikasi hebat.' },
+      { host: 'Raka', teks: 'Sama satu lagi yang penting banget buat anak SMP: etika nge-chat Bapak atau Ibu Guru! Biasakan mulai dengan salam, sebutin nama dan kelas, lalu sampaikan keperluan dengan sopan.' },
+      { host: 'Naya', teks: 'Setuju! Kata-kata yang hangat, tolong, maaf, dan terima kasih itu sederhana, tapi ampuh banget bikin suasana kelas jadi rukun dan jauh dari konflik.' },
+      { host: 'Raka', teks: 'Yuk kita latih komunikasi yang jelas, jujur, dan santun baik secara langsung maupun di dunia digital!' }
+    ],
+    nasionalis: [
+      { host: 'Naya', teks: 'Halo sobat 49! Kalau dengar kata Nasionalis, mungkin yang langsung kebayang adalah upacara bendera hari Senin atau memakai seragam batik. Padahal maknanya dalam banget lho!' },
+      { host: 'Raka', teks: 'Bener banget, Nay! Upacara bendera dengan sikap khidmat itu wujud rasa hormat kita pada perjuangan para pahlawan. Tapi nasionalisme juga kita buktikan lewat cara kita merawat Indonesia hari ini.' },
+      { host: 'Naya', teks: 'Contoh paling dekatnya ya menjaga kebersihan ruang kelas, nggak mencoret-coret meja, dan mengurangi sampah plastik di lingkungan SMPN 49 Jakarta!' },
+      { host: 'Raka', teks: 'Selain cinta lingkungan, Indonesia kan punya ratusan suku, bahasa daerah, dan budaya. Pelajar nasionalis bangga sama budaya Nusantara dan berteman akrab sama siapa aja tanpa membeda-bedakan asal daerah.' },
+      { host: 'Naya', teks: 'Dan yang paling penting di masa sekarang, Rak: bela negara buat pelajar itu artinya belajar tekun, menjauhi tawuran, dan jaga nama baik sekolah!' },
+      { host: 'Raka', teks: 'Setuju banget! Saat kita berprestasi dan menjaga sikap terpuji di mana pun berada, saat itulah kita sedang mengharumkan nama SMPN 49 Jakarta dan bangsa Indonesia.' },
+      { host: 'Naya', teks: 'Terima kasih sudah menyimak Podcast Karakter 49! Yuk lanjutkan eksplorasi ciri perilaku dan simulasinya di bawah ini!' }
+    ]
+  };
+
+  window.KARAKTER_UTAMA.forEach(k => {
+    if (PODCAST_SCRIPTS[k.kode]) {
+      k.podcastDialog = PODCAST_SCRIPTS[k.kode];
+    }
+  });
+})();

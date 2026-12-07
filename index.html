@@ -216,17 +216,13 @@
           </div>
         </div>
 
-        <!-- 3. Menu Navigasi Utama -->
+        <!-- 3. Menu Navigasi Utama Atas -->
         <nav class="grid grid-cols-2 lg:grid-cols-1 gap-1.5">
           <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="w-full text-left px-4 py-2.5 rounded-2xl text-sm font-extrabold bg-amber-400 text-slate-950 shadow-sm transition flex items-center gap-2.5">
             <span>🏠</span><span>Beranda Belajar</span>
           </button>
-          <button onclick="navigateTo('portofolio')" id="nav-portofolio" class="w-full text-left px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-sky-50 transition flex items-center gap-2.5">
-            <span>🏅</span><span>Portofolio & Lencana</span>
-          </button>
-          <button onclick="navigateTo('guru')" id="nav-guru" class="hidden col-span-2 lg:col-span-1 w-full text-left px-4 py-2.5 rounded-2xl text-sm font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition flex items-center justify-between">
-            <span class="flex items-center gap-2"><span>🛡️</span><span>Ruang Guru</span></span>
-            <span id="pending-count-badge" class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-xs font-extrabold">0</span>
+          <button onclick="navigateTo('7kaih')" id="nav-7kaih" class="w-full text-left px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-emerald-50 transition flex items-center gap-2.5">
+            <span>🌱</span><span>7 Kebiasaan Hebat (7KAIH)</span>
           </button>
         </nav>
 
@@ -247,9 +243,20 @@
           </button>
           <div id="sidebar-karakter-nav" class="hidden pl-2 space-y-1 pt-0.5"></div>
         </div>
-      </div>
 
-      <!-- Bagian Bawah Sidebar: Quotes di atas Tombol Keluar dari Akun -->
+        <!-- 6. Menu Tambahan Bawah (Portofolio & Ruang Guru) -->
+        <nav class="grid grid-cols-1 gap-1.5 pt-2 border-t border-slate-100">
+          <button onclick="navigateTo('portofolio')" id="nav-portofolio" class="w-full text-left px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-sky-50 transition flex items-center gap-2.5">
+            <span>🏅</span><span>Portofolio & Lencana</span>
+          </button>
+          <button onclick="navigateTo('guru')" id="nav-guru" class="hidden w-full text-left px-4 py-2.5 rounded-2xl text-sm font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition flex items-center justify-between">
+            <span class="flex items-center gap-2"><span>🛡️</span><span>Ruang Guru</span></span>
+            <span id="pending-count-badge" class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-xs font-extrabold">0</span>
+          </button>
+        </nav>
+      </div>
+      
+      <!-- Bagian Bawah Sidebar: Quotes di atas Tombol Keluar -->
       <div class="hidden lg:flex flex-col gap-3 pt-2 shrink-0">
         <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-100/80 via-yellow-50 to-sky-100/80 text-slate-900 space-y-1.5">
           <div class="flex items-center justify-between">
@@ -291,6 +298,36 @@
             </div>
             <div class="bg-white/90 rounded-2xl p-4 text-center shadow-sm">
               <div class="text-2xl">📸</div><div id="hero-aksi-count" class="text-2xl font-display font-bold text-emerald-600 mt-1">0</div><div class="text-xs font-bold text-slate-500">Jejak Aksi</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Banner Khusus Gerakan 7 Kebiasaan Anak Indonesia Hebat (7KAIH) dengan Ilustrasi -->
+        <section onclick="navigateTo('7kaih')" class="cursor-pointer rounded-[2rem] bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-700 p-6 md:p-8 text-white shadow-lg hover:scale-[1.01] transition duration-300 relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
+          
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+            <div class="space-y-3 max-w-2xl">
+              <span class="px-3.5 py-1 rounded-full bg-amber-300 text-slate-950 text-xs font-extrabold uppercase tracking-wider">🌟 Program Resmi Kemendikdasmen</span>
+              <h2 class="text-2xl md:text-3xl font-bold leading-tight">Gerakan 7 Kebiasaan Anak Indonesia Hebat (7KAIH)</h2>
+              <p class="text-sm md:text-base text-emerald-50 leading-relaxed">
+                Mulai dari Bangun Pagi hingga Tidur Cepat! Temukan panduan lengkap, video edukasi, dan checklist aksi nyata harian untuk membangun fisik, mental, dan karakter unggul menuju Indonesia Emas 2045.
+              </p>
+              <div class="pt-2">
+                <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-emerald-900 font-extrabold text-sm shadow">
+                  Buka Modul 7KAIH →
+                </span>
+              </div>
+            </div>
+
+            <!-- Ilustrasi Foto Pendukung yang Proper & Estetik -->
+            <div class="hidden md:block shrink-0">
+              <div class="w-48 h-36 lg:w-56 lg:h-40 rounded-2xl overflow-hidden shadow-md border-2 border-white/20 bg-emerald-800/50 relative">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Ilustrasi 7KAIH" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent flex items-end p-3">
+                  <span class="text-white text-xs font-bold drop-shadow">🌱 Generasi Hebat Indonesia</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -376,6 +413,11 @@
           <div id="porto-gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"></div>
         </div>
       </main>
+      
+      <!-- HALAMAN 7 KEBIASAAN ANAK INDONESIA HEBAT (7KAIH) -->
+      <main id="view-7kaih" class="hidden bg-white min-h-screen flex-1 pb-12">
+        <!-- Konten dimuat dinamis oleh render7KAIHPage() -->
+      </main>
 
       <!-- HALAMAN RUANG GURU -->
       <main id="view-guru" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6 flex-1 bg-white">
@@ -404,6 +446,7 @@
   <script src="js/app-core.js"></script>
   <script src="js/page-nilai.js"></script>
   <script src="js/page-karakter.js"></script>
+  <script src="js/page-7kaih.js"></script>
   <script src="js/page-guru.js"></script>
   <script>
     const SIDEBAR_QUOTES = [
@@ -508,12 +551,32 @@
     const origNavigateTo = navigateTo;
     navigateTo = function(pageName) {
       origNavigateTo(pageName);
+
+      // Daftar semua halaman yang dikelola workspace
+      const views = ['dashboard', 'nilai', 'karakter', 'portofolio', 'guru', '7kaih'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== pageName);
+      });
+
+      // Styling tombol aktif di sidebar
       document.getElementById('nav-dashboard').className = pageName === 'dashboard'
         ? 'w-full text-left px-4 py-2.5 rounded-2xl text-sm font-extrabold bg-amber-400 text-slate-950 shadow-sm transition flex items-center gap-2.5'
         : 'w-full text-left px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-sky-50 transition flex items-center gap-2.5';
+      
+      document.getElementById('nav-7kaih').className = pageName === '7kaih'
+        ? 'w-full text-left px-4 py-2.5 rounded-2xl text-sm font-extrabold bg-emerald-500 text-white shadow-sm transition flex items-center gap-2.5'
+        : 'w-full text-left px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-emerald-50 transition flex items-center gap-2.5';
+      
       document.getElementById('nav-portofolio').className = pageName === 'portofolio'
         ? 'w-full text-left px-4 py-2.5 rounded-2xl text-sm font-extrabold bg-amber-400 text-slate-950 shadow-sm transition flex items-center gap-2.5'
         : 'w-full text-left px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-sky-50 transition flex items-center gap-2.5';
+
+      // Render khusus halaman 7KAIH
+      if (pageName === '7kaih') {
+        if (typeof render7KAIHPage === 'function') render7KAIHPage();
+      }
+
       renderSidebarNavMenus(pageName);
     };
 
